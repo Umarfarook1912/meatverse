@@ -3,7 +3,7 @@ import type { DisplayTitleProps } from '@/types/components';
 
 const sizeClass = {
   hero: 'text-5xl sm:text-6xl lg:text-8xl',
-  section: 'text-4xl lg:text-6xl',
+  section: 'text-4xl md:text-6xl lg:text-6xl',
 } as const;
 
 export function DisplayTitle({ lines, size = 'section', as = 'h2' }: DisplayTitleProps) {

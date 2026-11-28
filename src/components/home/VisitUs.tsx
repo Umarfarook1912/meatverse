@@ -16,12 +16,12 @@ const actions = [
 
 export function VisitUs() {
   return (
-    <section id="visit" className="border-t border-line py-16 lg:py-24">
-      <PageWidth className="grid items-start gap-10 lg:grid-cols-2">
+    <section id="visit" className="border-t border-line py-12 md:py-24 lg:py-24">
+      <PageWidth className="grid items-start gap-10 md:grid-cols-2 lg:grid-cols-2">
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.visitEyebrow}</p>
           <DisplayTitle lines={[{ text: COPY.visitTitle1, accent: false }, { text: COPY.visitTitle2, accent: true }]} />
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted lg:text-base">{CONTACT.about}</p>
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted md:text-base lg:text-base">{CONTACT.about}</p>
           <div className="mt-8">
             <ContactList />
           </div>

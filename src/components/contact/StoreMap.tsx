@@ -19,7 +19,7 @@ export function StoreMap({ className }: StoreMapProps) {
       <iframe
         title={COPY.mapTitle}
         src={MAP_EMBED_SRC}
-        className="h-[360px] w-full border-0 grayscale-[25%] contrast-110 lg:h-[450px]"
+        className="h-[280px] w-full border-0 grayscale-[25%] contrast-110 md:h-[450px] lg:h-[450px]"
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen

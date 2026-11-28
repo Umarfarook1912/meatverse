@@ -68,7 +68,7 @@ export function BulkOrderDialog({ open, onClose }: BulkOrderDialogProps) {
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -80,19 +80,19 @@ export function BulkOrderDialog({ open, onClose }: BulkOrderDialogProps) {
             aria-modal="true"
             aria-labelledby="bulk-order-title"
             aria-describedby="bulk-order-desc"
-            className="relative z-10 flex max-h-[100dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-neon/40 bg-background shadow-[0_0_48px_rgba(255,43,43,0.18)] sm:max-h-[90vh] sm:rounded-3xl"
+            className="relative z-10 flex max-h-[min(96dvh,920px)] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-neon/40 bg-background shadow-[0_0_48px_rgba(255,43,43,0.18)]"
             initial={reduce ? false : { y: 32, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={reduce ? undefined : { y: 24, opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-neon to-transparent" />
-            <header className="relative shrink-0 border-b border-line px-5 py-5 sm:px-6">
-              <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.bulkEyebrow}</p>
-              <h2 id="bulk-order-title" className="mt-2 font-display text-4xl font-black uppercase italic leading-display sm:text-5xl">
+            <header className="relative shrink-0 border-b border-line px-4 py-4 sm:px-6 sm:py-5">
+              <p className="pr-12 text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.bulkEyebrow}</p>
+              <h2 id="bulk-order-title" className="mt-1 font-display text-3xl font-black uppercase italic leading-display sm:mt-2 sm:text-5xl">
                 {COPY.bulkTitle}
               </h2>
-              <p id="bulk-order-desc" className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
+              <p id="bulk-order-desc" className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted sm:mt-2">
                 {COPY.bulkBody}
               </p>
               <button

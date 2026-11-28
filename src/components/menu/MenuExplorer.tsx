@@ -10,6 +10,7 @@ import type { MenuFilterId } from '@/types/menu';
 export function MenuExplorer() {
   const [filter, setFilter] = useState<MenuFilterId>('all');
   const categories = filterCategories(filter);
+  const multi = categories.length > 1;
 
   return (
     <div>
@@ -32,9 +33,9 @@ export function MenuExplorer() {
           );
         })}
       </div>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
+      <div className={cn('mt-8 grid gap-3 md:gap-4', multi ? 'grid-cols-2' : 'grid-cols-1', 'md:grid-cols-2')}>
         {categories.map((category) => (
-          <MenuCard key={category.slug} category={category} />
+          <MenuCard key={category.slug} category={category} compact={multi} />
         ))}
       </div>
     </div>

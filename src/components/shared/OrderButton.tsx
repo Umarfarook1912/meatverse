@@ -19,7 +19,7 @@ export function OrderButton({ withChevron = false, variant = 'solid', size = 'md
       }}
       className={cn(
         'inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold uppercase tracking-button text-foreground transition duration-300',
-        size === 'lg' ? 'min-h-14 px-8 text-base' : 'px-4 text-xs sm:px-5 sm:text-sm',
+        size === 'lg' ? 'min-h-12 px-6 text-sm md:min-h-14 md:px-8 md:text-base' : 'px-4 text-xs sm:px-5 sm:text-sm',
         variant === 'solid'
           ? 'bg-neon-deep glow-neon hover:-translate-y-0.5 hover:bg-neon'
           : 'neon-outline bg-background/60 hover:bg-neon-deep',

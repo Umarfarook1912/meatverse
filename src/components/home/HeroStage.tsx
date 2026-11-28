@@ -25,7 +25,7 @@ export function HeroStage() {
 
   return (
     <motion.div
-      className="relative mx-auto aspect-square w-full max-w-[24rem] sm:max-w-[34rem] lg:max-w-none"
+      className="relative mx-auto aspect-square w-full max-w-[16.5rem] md:max-w-none lg:max-w-none"
       initial={reduce ? false : { opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.9, delay: 0.2, ease: easeOut }}

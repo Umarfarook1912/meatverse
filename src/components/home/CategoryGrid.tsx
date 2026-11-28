@@ -12,13 +12,13 @@ import { fromPrice } from '@/lib/menu/queries';
 
 export function CategoryGrid() {
   return (
-    <section className="relative border-t border-line py-16 lg:py-24">
+    <section className="relative border-t border-line py-12 md:py-24 lg:py-24">
       <PageWidth>
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.categoriesEyebrow}</p>
           <DisplayTitle lines={[{ text: COPY.categoriesTitle1, accent: false }, { text: COPY.categoriesTitle2, accent: true }]} />
         </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-3">
           {MENU.map((category) => (
             <Reveal key={category.slug}>
               <Link
@@ -30,18 +30,18 @@ export function CategoryGrid() {
                     src={category.photo}
                     alt={`${category.name}, Meatverse`}
                     fill
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    sizes="(min-width: 1024px) 30vw, 50vw"
                     className="object-cover transition duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-surface via-transparent to-transparent" aria-hidden />
-                  <span className="absolute right-3 top-3 rounded-full bg-background/80 px-3 py-1 text-xs font-bold uppercase tracking-button backdrop-blur">
+                  <span className="absolute right-2 top-2 rounded-full bg-background/80 px-2 py-1 text-[10px] font-bold uppercase tracking-button backdrop-blur md:right-3 md:top-3 md:px-3 md:text-xs">
                     {COPY.fromPrice} <span className="text-neon">{formatPrice(fromPrice(category))}</span>
                   </span>
                 </div>
-                <div className="p-5 pt-2">
-                  <h3 className="font-display text-3xl font-black uppercase italic leading-display">{category.name}</h3>
-                  <p className="mt-2 text-sm text-muted">{category.hook}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold uppercase tracking-button text-neon">
+                <div className="p-3 pt-2 md:p-5">
+                  <h3 className="font-display text-lg font-black uppercase italic leading-display md:text-3xl">{category.name}</h3>
+                  <p className="mt-2 hidden text-sm text-muted md:block">{category.hook}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-button text-neon md:mt-4 md:text-sm">
                     {COPY.viewMenu}
                     <ChevronRight className="size-4 transition group-hover:translate-x-1" aria-hidden />
                   </span>

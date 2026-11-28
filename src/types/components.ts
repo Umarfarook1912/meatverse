@@ -6,6 +6,12 @@ export type PageWidthProps = {
   className?: string;
 };
 
+export type BackLinkProps = {
+  href: string;
+  label: string;
+  className?: string;
+};
+
 export type RevealProps = {
   children: ReactNode;
   className?: string;
@@ -56,6 +62,7 @@ export type PosterLightboxProps = {
 
 export type MenuCardProps = {
   category: MenuCategory;
+  compact?: boolean;
 };
 
 export type PriceListProps = {

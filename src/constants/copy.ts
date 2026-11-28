@@ -111,6 +111,8 @@ export const COPY = {
   notFoundTitle: 'Lost in orbit',
   notFoundBody: 'That page is not on the menu.',
   backHome: 'Back home',
+  backToMenu: 'Back to menu',
+  backToCombos: 'Back to combos',
   errorTitle: 'Something broke',
   errorBody: 'Reload this screen and try the page again.',
   tryAgain: 'Try again',

@@ -9,7 +9,7 @@ import { CONTACT } from '@/constants/site';
 
 export function ClosingCta() {
   return (
-    <section className="relative isolate overflow-hidden border-t border-line py-20 lg:py-28">
+    <section className="relative isolate overflow-hidden border-t border-line py-16 md:py-28 lg:py-28">
       <div className="absolute inset-y-0 right-0 -z-10 w-full md:w-3/5" aria-hidden>
         <Image src={ASSETS.photos.friedChicken} alt="" fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover opacity-50 md:opacity-80" />
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/60 to-transparent" />

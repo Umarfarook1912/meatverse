@@ -18,7 +18,7 @@ export function HeroCopy() {
   return (
     <div className="relative z-10 max-w-xl">
       <motion.p
-        className="text-xs font-semibold uppercase tracking-[0.55em] text-foreground/80 sm:text-sm"
+        className="text-[11px] font-semibold uppercase tracking-[0.28em] text-foreground/80 md:text-sm md:tracking-[0.55em]"
         initial={reduce ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -30,7 +30,7 @@ export function HeroCopy() {
           <span key={line.text} className="block overflow-hidden pr-4">
             <motion.span
               className={cn(
-                'block font-display text-6xl font-black uppercase italic leading-display sm:text-7xl lg:text-8xl xl:text-[8.5rem]',
+                'block font-display text-5xl font-black uppercase italic leading-display md:text-8xl lg:text-8xl xl:text-[8.5rem]',
                 line.accent ? 'text-neon glow-text' : 'text-foreground',
               )}
               initial={reduce ? false : { y: '110%' }}
@@ -50,7 +50,7 @@ export function HeroCopy() {
         aria-hidden
       />
       <motion.p
-        className="mt-6 max-w-md text-base leading-relaxed text-foreground/85 lg:text-lg"
+        className="mt-6 max-w-md text-sm leading-relaxed text-foreground/85 md:text-lg lg:text-lg"
         variants={rise}
         initial={reduce ? false : 'hidden'}
         animate="show"

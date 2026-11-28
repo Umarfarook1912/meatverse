@@ -106,8 +106,8 @@ export function BulkOrderForm({ onCancel }: BulkOrderFormProps) {
 
   return (
     <form className="flex min-h-0 flex-1 flex-col" noValidate onSubmit={handleSubmit}>
-      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
-        <div className="grid gap-4 sm:grid-cols-2">
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:space-y-4 sm:px-6 sm:py-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <label className="block text-sm font-medium" htmlFor={`${formId}-name`}>
             {COPY.bulkName}
             <span className="ml-1 text-neon" aria-hidden>
@@ -149,7 +149,7 @@ export function BulkOrderForm({ onCancel }: BulkOrderFormProps) {
             <FieldError id={`${formId}-phone-error`} message={errors.phone} />
           </label>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <label className="block text-sm font-medium" htmlFor={`${formId}-date`}>
             {COPY.bulkDate}
             <span className="ml-1 text-neon" aria-hidden>
@@ -187,50 +187,52 @@ export function BulkOrderForm({ onCancel }: BulkOrderFormProps) {
             </select>
           </label>
         </div>
-        <label className="block text-sm font-medium" htmlFor={`${formId}-guests`}>
-          {COPY.bulkGuests}
-          <input
-            id={`${formId}-guests`}
-            name="guests"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            step={1}
-            value={form.guests}
-            onChange={(event) => setField('guests', event.target.value)}
-            aria-invalid={Boolean(errors.guests)}
-            aria-describedby={errors.guests ? `${formId}-guests-error` : undefined}
-            className={cn(fieldClass, 'max-w-40', errors.guests ? 'border-neon' : 'border-line')}
-          />
-          <FieldError id={`${formId}-guests-error`} message={errors.guests} />
-        </label>
-        <fieldset>
-          <legend className="text-sm font-medium">{COPY.bulkFulfilment}</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {FULFILMENT_OPTIONS.map((option) => {
-              const selected = form.fulfilment === option.id;
-              return (
-                <label
-                  key={option.id}
-                  className={cn(
-                    'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium transition',
-                    selected ? 'border-neon bg-neon-deep/80 text-foreground glow-neon' : 'border-line bg-surface text-muted hover:border-neon/60 hover:text-foreground',
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="fulfilment"
-                    value={option.id}
-                    checked={selected}
-                    onChange={() => setField('fulfilment', option.id as FulfilmentId)}
-                    className="sr-only"
-                  />
-                  {option.label}
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <label className="block text-sm font-medium" htmlFor={`${formId}-guests`}>
+            {COPY.bulkGuests}
+            <input
+              id={`${formId}-guests`}
+              name="guests"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              step={1}
+              value={form.guests}
+              onChange={(event) => setField('guests', event.target.value)}
+              aria-invalid={Boolean(errors.guests)}
+              aria-describedby={errors.guests ? `${formId}-guests-error` : undefined}
+              className={cn(fieldClass, errors.guests ? 'border-neon' : 'border-line')}
+            />
+            <FieldError id={`${formId}-guests-error`} message={errors.guests} />
+          </label>
+          <fieldset>
+            <legend className="text-sm font-medium">{COPY.bulkFulfilment}</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {FULFILMENT_OPTIONS.map((option) => {
+                const selected = form.fulfilment === option.id;
+                return (
+                  <label
+                    key={option.id}
+                    className={cn(
+                      'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3 text-sm font-medium transition sm:px-4',
+                      selected ? 'border-neon bg-neon-deep/80 text-foreground glow-neon' : 'border-line bg-surface text-muted hover:border-neon/60 hover:text-foreground',
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="fulfilment"
+                      value={option.id}
+                      checked={selected}
+                      onChange={() => setField('fulfilment', option.id as FulfilmentId)}
+                      className="sr-only"
+                    />
+                    {option.label}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        </div>
         {form.fulfilment === 'delivery' ? (
           <label className="block text-sm font-medium" htmlFor={`${formId}-address`}>
             {COPY.bulkAddress}
@@ -353,14 +355,14 @@ export function BulkOrderForm({ onCancel }: BulkOrderFormProps) {
           <textarea
             id={`${formId}-notes`}
             name="notes"
-            rows={3}
+            rows={2}
             value={form.notes}
             onChange={(event) => setField('notes', event.target.value)}
-            className={cn(fieldClass, 'rounded-2xl py-3 border-line')}
+            className={cn(fieldClass, 'rounded-2xl border-line py-3')}
           />
         </label>
       </div>
-      <div className="flex shrink-0 flex-col gap-3 border-t border-line bg-surface/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="flex shrink-0 flex-col gap-3 border-t border-line bg-surface/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
         <p className="text-sm text-muted">
           {COPY.bulkEstimate}{' '}
           <span className="font-semibold text-lime">{formatPrice(estimate)}</span>
