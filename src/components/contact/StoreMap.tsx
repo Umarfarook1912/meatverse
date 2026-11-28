@@ -1,15 +1,38 @@
+import { Navigation } from 'lucide-react';
 import { COPY } from '@/constants/copy';
-import { MAP_EMBED_SRC } from '@/constants/site';
+import { CONTACT, MAP_EMBED_SRC } from '@/constants/site';
+import { cn } from '@/lib/utils/cn';
 
-export function StoreMap() {
+type StoreMapProps = {
+  className?: string;
+};
+
+export function StoreMap({ className }: StoreMapProps) {
   return (
-    <iframe
-      title={COPY.mapTitle}
-      src={MAP_EMBED_SRC}
-      className="h-[360px] w-full rounded-2xl border border-neon/30 grayscale-[30%] lg:h-[450px]"
-      loading="lazy"
-      referrerPolicy="strict-origin-when-cross-origin"
-      allowFullScreen
-    />
+    <div
+      className={cn(
+        'relative overflow-hidden rounded-3xl border border-neon/40 bg-surface shadow-[0_0_40px_rgba(255,43,43,0.14)]',
+        className,
+      )}
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-linear-to-r from-transparent via-neon to-transparent" aria-hidden />
+      <iframe
+        title={COPY.mapTitle}
+        src={MAP_EMBED_SRC}
+        className="h-[360px] w-full border-0 grayscale-[25%] contrast-110 lg:h-[450px]"
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+      <a
+        href={CONTACT.addressHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute bottom-4 right-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-neon/70 bg-background/85 px-4 text-xs font-bold uppercase tracking-button backdrop-blur-sm transition hover:bg-neon-deep"
+      >
+        <Navigation className="size-4" aria-hidden />
+        {COPY.getDirections}
+      </a>
+    </div>
   );
 }

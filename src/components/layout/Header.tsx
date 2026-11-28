@@ -3,14 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, User } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Logo } from '@/components/layout/Logo';
 import { MenuDropdown } from '@/components/layout/MenuDropdown';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { PageWidth } from '@/components/shared/PageWidth';
 import { OrderButton } from '@/components/shared/OrderButton';
 import { COPY } from '@/constants/copy';
-import { NAV_LINKS, REGISTER_LABEL } from '@/constants/nav';
+import { NAV_LINKS } from '@/constants/nav';
 import { ROUTES } from '@/constants/routes';
 import { isActive } from '@/lib/nav/is-active';
 import { cn } from '@/lib/utils/cn';
@@ -55,14 +55,6 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2 sm:gap-4 lg:ml-2">
           <span className="hidden h-6 w-px bg-line lg:block" aria-hidden />
-          <Link
-            href={ROUTES.register}
-            className="hidden min-h-11 items-center gap-2 text-sm font-medium text-foreground transition hover:text-neon md:inline-flex"
-          >
-            <User className="size-5" aria-hidden />
-            {REGISTER_LABEL}
-          </Link>
-          <span className="hidden h-6 w-px bg-line md:block" aria-hidden />
           <OrderButton variant="outline" />
           <button
             type="button"

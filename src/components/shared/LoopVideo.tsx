@@ -3,10 +3,11 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useReducedMotion } from 'framer-motion';
+import { cn } from '@/lib/utils/cn';
 import type { LoopVideoProps } from '@/types/components';
 
 /** Muted looping clip that only loads and plays while it is on screen. */
-export function LoopVideo({ video, poster, alt, sizes }: LoopVideoProps) {
+export function LoopVideo({ video, poster, alt, sizes, className }: LoopVideoProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -28,13 +29,13 @@ export function LoopVideo({ video, poster, alt, sizes }: LoopVideoProps) {
   }, [reduce]);
 
   if (reduce) {
-    return <Image src={poster} alt={alt} fill sizes={sizes} className="object-cover" />;
+    return <Image src={poster} alt={alt} fill sizes={sizes} className={cn("object-cover", className)} />;
   }
 
   return (
     <video
       ref={ref}
-      className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+      className={cn("absolute inset-0 h-full w-full object-cover", className)}
       muted
       loop
       playsInline

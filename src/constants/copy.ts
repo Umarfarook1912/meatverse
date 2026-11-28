@@ -1,5 +1,5 @@
 import { CONTACT } from '@/constants/site';
-import type { ContactDetail, FormField } from '@/types/site';
+import type { ContactDetail } from '@/types/site';
 import type { MenuBadge, MenuFilter } from '@/types/menu';
 
 export const COPY = {
@@ -60,17 +60,17 @@ export const COPY = {
     'Slow roasted over a low flame with Arabian spices, juicy inside and crispy outside, served with fresh kuboos. The first Shawaya in Dindigul.',
   aboutInfusedBody:
     'Infused Shawaya is slow roasted, then our signature sauce is injected into the meat so the flavour sits inside every bite.',
-  franchiseEyebrow: 'Franchise',
-  franchiseTitle1: 'Bring the',
-  franchiseTitle2: 'crunch',
+  franchiseEyebrow: 'Coming soon',
+  franchiseTitle1: 'Franchise',
+  franchiseTitle2: 'arriving soon',
   franchiseBody:
-    'Meatverse is 100% halal crispy chicken, plus the first Shawaya in Dindigul. This form is for people who want that range in their city.',
-  franchiseNotice: 'Enquiries are not stored yet. This form does not send.',
-  sendEnquiry: 'Send enquiry',
+    'Franchise opportunities are on the way. Enquire on WhatsApp and we will get in touch when the programme opens.',
+  franchiseCta: 'Enquire on WhatsApp',
   contactEyebrow: 'Contact',
-  contactTitle1: 'Order',
-  contactTitle2: 'now',
-  contactBody: 'Call or WhatsApp to order, or drop in on Palani Road. We are open every evening.',
+  contactTitle1: 'Get in',
+  contactTitle2: 'touch',
+  contactBody:
+    'Call, WhatsApp or visit us on Palani Road. We are open every evening — send a message and we will continue the chat on WhatsApp.',
   mapTitle: 'Meatverse on Google Maps',
   crunchEyebrow: 'Hot out of the fryer',
   crunchTitle1: 'Crunch',
@@ -88,8 +88,21 @@ export const COPY = {
   whatsappOrder: 'WhatsApp',
   getDirections: 'Directions',
   openToday: 'Open every evening',
-  contactNotice: 'Messages are not stored yet. This form does not send.',
-  sendMessage: 'Send message',
+  contactName: 'Name',
+  contactPhone: 'Phone',
+  contactType: 'Enquiry type',
+  contactTypeHint: 'Optional',
+  contactMessage: 'Message',
+  contactSubmit: 'Send on WhatsApp',
+  contactRequired: 'Required',
+  contactErrName: 'Enter your name.',
+  contactErrPhone: 'Enter a valid 10-digit Indian mobile number.',
+  contactErrMessage: 'Enter a short message.',
+  contactSuccessTitle: 'WhatsApp is ready',
+  contactSuccessBody: 'Your message is in a new chat with us. If it did not open, use the button below.',
+  contactOpenWhatsApp: 'Open WhatsApp',
+  contactSendAnother: 'Send another message',
+  contactBulkLink: 'Planning a party or bulk order? Use the event form',
   registerEyebrow: 'Register',
   registerTitle1: 'Accounts open',
   registerTitle2: 'after launch',
@@ -103,6 +116,45 @@ export const COPY = {
   tryAgain: 'Try again',
   loading: 'Loading',
   skip: 'Skip to content',
+  socialNav: 'Social',
+  footerMenu: 'The menu',
+  footerQuickLinks: 'Quick links',
+  footerContact: 'Visit',
+  footerCtaEyebrow: 'Events and bulk orders',
+  footerCtaTitle: 'Feeding a crowd?',
+  footerCtaBody: 'Birthdays, weddings, office spreads — tell us the date and we will pack the crunch.',
+  copyright: '© 2026 Meatverse. All rights reserved.',
+  bulkEyebrow: 'Bulk and event orders',
+  bulkTitle: 'Plan the crunch',
+  bulkBody:
+    'This is for parties, offices and big orders — not a single meal. Share the details and we will continue on WhatsApp.',
+  bulkName: 'Name',
+  bulkPhone: 'Phone',
+  bulkDate: 'Event date',
+  bulkType: 'Event type',
+  bulkTypePlaceholder: 'Select an event type',
+  bulkGuests: 'Number of guests',
+  bulkFulfilment: 'Delivery or pickup',
+  bulkAddress: 'Delivery address or area',
+  bulkItems: 'Items and quantities',
+  bulkItemPlaceholder: 'Select a dish',
+  bulkQty: 'Qty',
+  bulkAddItem: 'Add another item',
+  bulkRemoveItem: 'Remove item',
+  bulkNotes: 'Notes',
+  bulkEstimate: 'Estimated menu total',
+  bulkSubmit: 'Send on WhatsApp',
+  bulkCancel: 'Cancel',
+  bulkClose: 'Close enquiry form',
+  bulkRequired: 'Required',
+  bulkErrName: 'Enter your name.',
+  bulkErrPhone: 'Enter a valid 10-digit Indian mobile number.',
+  bulkErrDate: 'Choose an event date that is today or later.',
+  bulkErrGuests: 'Enter a guest count of 1 or more.',
+  bulkErrAddress: 'Enter a delivery address or area.',
+  bulkErrItem: 'Choose a dish from the menu.',
+  bulkErrQty: 'Enter a quantity of 1 or more.',
+  bulkErrItems: 'Add at least one item from the menu.',
 } as const;
 
 export const BADGE_LABEL: Record<MenuBadge, string> = {
@@ -132,19 +184,6 @@ export const MENU_FILTERS: readonly MenuFilter[] = [
   { id: 'fried-chicken', label: 'Fried chicken' },
   { id: 'strips', label: 'Strips' },
   { id: 'shawaya', label: 'Shawaya' },
-];
-
-export const ENQUIRY_FIELDS: readonly FormField[] = [
-  { id: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
-  { id: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel' },
-  { id: 'city', label: 'City', type: 'text', autoComplete: 'address-level2' },
-  { id: 'message', label: 'Message', type: 'textarea', autoComplete: 'off' },
-];
-
-export const CONTACT_FIELDS: readonly FormField[] = [
-  { id: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
-  { id: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel' },
-  { id: 'message', label: 'Message', type: 'textarea', autoComplete: 'off' },
 ];
 
 export const CONTACT_DETAILS: readonly ContactDetail[] = [

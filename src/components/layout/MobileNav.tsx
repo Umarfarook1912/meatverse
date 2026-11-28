@@ -4,9 +4,10 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { OrderButton } from '@/components/shared/OrderButton';
+import { SocialLinks } from '@/components/shared/SocialLinks';
 import { COPY } from '@/constants/copy';
-import { NAV_LINKS, REGISTER_LABEL } from '@/constants/nav';
-import { ROUTES } from '@/constants/routes';
+import { NAV_LINKS } from '@/constants/nav';
 import { sheet } from '@/components/motion/variants';
 import { isActive } from '@/lib/nav/is-active';
 import { cn } from '@/lib/utils/cn';
@@ -58,17 +59,19 @@ export function MobileNav({ open, pathname, onClose }: MobileNavProps) {
                       'flex min-h-11 items-center text-lg font-medium',
                       isActive(pathname, link.href) ? 'text-neon' : 'text-foreground',
                     )}
+                    onClick={onClose}
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href={ROUTES.register} className="flex min-h-11 items-center text-lg font-medium">
-                  {REGISTER_LABEL}
-                </Link>
-              </li>
             </ul>
+            <div className="mt-8">
+              <OrderButton variant="solid" onBeforeOpen={onClose} />
+            </div>
+            <div className="mt-auto pt-10">
+              <SocialLinks />
+            </div>
           </motion.nav>
         </motion.div>
       ) : null}

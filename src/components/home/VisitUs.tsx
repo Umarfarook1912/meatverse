@@ -4,6 +4,7 @@ import { StoreMap } from '@/components/contact/StoreMap';
 import { Reveal } from '@/components/motion/Reveal';
 import { DisplayTitle } from '@/components/motion/DisplayTitle';
 import { PageWidth } from '@/components/shared/PageWidth';
+import { SocialLinks } from '@/components/shared/SocialLinks';
 import { COPY } from '@/constants/copy';
 import { CONTACT } from '@/constants/site';
 
@@ -23,6 +24,9 @@ export function VisitUs() {
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted lg:text-base">{CONTACT.about}</p>
           <div className="mt-8">
             <ContactList />
+          </div>
+          <div className="mt-6">
+            <SocialLinks />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             {actions.map((action) => (

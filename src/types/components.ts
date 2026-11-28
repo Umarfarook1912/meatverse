@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import type { MenuCategory, MenuItem, TitleLine } from '@/types/menu';
-import type { FormField } from '@/types/site';
 
 export type PageWidthProps = {
   children: ReactNode;
@@ -22,6 +21,7 @@ export type OrderButtonProps = {
   withChevron?: boolean;
   variant?: 'solid' | 'outline';
   size?: 'md' | 'lg';
+  onBeforeOpen?: () => void;
 };
 
 export type Clip = {
@@ -32,6 +32,7 @@ export type Clip = {
 export type LoopVideoProps = Clip & {
   alt: string;
   sizes: string;
+  className?: string;
 };
 
 export type ClipTileProps = {
@@ -62,11 +63,6 @@ export type PriceListProps = {
   addons?: readonly MenuItem[];
 };
 
-export type StaticFormProps = {
-  fields: readonly FormField[];
-  submitLabel: string;
-  notice: string;
-};
 
 export type SurfaceCardProps = {
   children: ReactNode;
