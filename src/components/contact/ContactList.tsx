@@ -1,7 +1,5 @@
 import { Clock, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { CONTACT_DETAILS } from '@/constants/copy';
-import { cn } from '@/lib/utils/cn';
-import type { ContactListProps } from '@/types/components';
 
 const icons = {
   address: MapPin,
@@ -15,17 +13,17 @@ function isExternal(href: string): boolean {
   return href.startsWith('http');
 }
 
-export function ContactList({ compact = false }: ContactListProps) {
+export function ContactList() {
   return (
-    <dl className={cn(compact ? 'space-y-3 text-sm' : 'space-y-5')}>
+    <dl className="space-y-5">
       {CONTACT_DETAILS.map((item) => {
         const Icon = icons[item.id as keyof typeof icons] ?? MapPin;
         return (
           <div key={item.id} className="flex gap-3">
-            <Icon className={cn('mt-0.5 shrink-0 text-neon', compact ? 'size-4' : 'size-5')} aria-hidden />
+            <Icon className="mt-0.5 size-5 shrink-0 text-neon" aria-hidden />
             <div>
               <dt className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{item.label}</dt>
-              <dd className={cn('mt-1 text-foreground', compact ? 'text-muted' : 'leading-relaxed')}>
+              <dd className="mt-1 leading-relaxed text-foreground">
                 {item.href ? (
                   <a
                     href={item.href}

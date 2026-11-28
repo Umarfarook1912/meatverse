@@ -1,7 +1,5 @@
 export const ASSETS = {
   brand: {
-    wordmark: '/brand/logo-wordmark.jpeg',
-    badge: '/brand/logo-badge.jpeg',
     mark: '/brand/logo-mark.webp',
   },
   menu: {

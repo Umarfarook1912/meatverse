@@ -19,7 +19,6 @@ export type RevealProps = {
 
 export type DisplayTitleProps = {
   lines: readonly TitleLine[];
-  size?: 'hero' | 'section';
   as?: 'h1' | 'h2';
 };
 
@@ -48,10 +47,6 @@ export type ClipTileProps = {
   sizes: string;
   className?: string;
   children?: ReactNode;
-};
-
-export type ContactListProps = {
-  compact?: boolean;
 };
 
 export type PosterLightboxProps = {

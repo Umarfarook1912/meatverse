@@ -45,16 +45,8 @@
   box-shadow: 0 0 22px color-mix(in srgb, var(--color-neon) 40%, transparent);
 }
 
-@utility animate-ring {
-  animation: ring-spin 18s linear infinite;
-}
-
 @utility animate-float {
   animation: float-y 6s ease-in-out infinite;
-}
-
-@utility animate-bar {
-  animation: bar-pulse 3.5s ease-in-out infinite;
 }
 
 @utility animate-poster {
@@ -92,12 +84,6 @@
     inset 0 0 12px color-mix(in srgb, var(--color-neon) 25%, transparent);
 }
 
-@keyframes ring-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes float-y {
   0%,
   100% {
@@ -105,16 +91,6 @@
   }
   50% {
     transform: translateY(-10px);
-  }
-}
-
-@keyframes bar-pulse {
-  0%,
-  100% {
-    opacity: 0.28;
-  }
-  50% {
-    opacity: 0.7;
   }
 }
 
@@ -179,9 +155,7 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
 
-  .animate-ring,
   .animate-float,
-  .animate-bar,
   .animate-poster,
   .animate-orbit,
   .animate-crumb,
