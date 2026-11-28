@@ -6,10 +6,10 @@ import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
 
 const tiles = [
-  { clip: ASSETS.clips.fries, label: COPY.friesLabel, className: 'md:col-span-2 md:row-span-2 lg:col-span-2 lg:row-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
+  { clip: ASSETS.clips.popBlast, label: COPY.popLabel, className: 'md:col-span-2 md:row-span-2 lg:col-span-2 lg:row-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
   { clip: ASSETS.clips.wings, label: COPY.wingsLabel, className: '', sizes: '(min-width: 768px) 25vw, 100vw' },
   { clip: ASSETS.clips.zinger, label: COPY.zingerLabel, className: '', sizes: '(min-width: 768px) 25vw, 100vw' },
-  { clip: ASSETS.clips.popBlast, label: COPY.popLabel, className: 'md:col-span-2 lg:col-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
+  { clip: ASSETS.clips.fries, label: COPY.friesLabel, className: 'md:col-span-2 lg:col-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
 ] as const;
 
 export function CrunchGallery() {

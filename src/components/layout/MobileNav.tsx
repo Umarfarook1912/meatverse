@@ -1,18 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { MapPin, MessageCircle, Phone, X } from 'lucide-react';
 import { OrderButton } from '@/components/shared/OrderButton';
 import { SocialLinks } from '@/components/shared/SocialLinks';
-import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
 import { NAV_LINKS } from '@/constants/nav';
-import { ROUTES } from '@/constants/routes';
-import { SITE } from '@/constants/site';
-import { easeOut } from '@/components/motion/variants';
+import { CONTACT, SITE } from '@/constants/site';
+import { sheet } from '@/components/motion/variants';
 import { isActive } from '@/lib/nav/is-active';
 import { cn } from '@/lib/utils/cn';
 
@@ -21,6 +18,12 @@ type MobileNavProps = {
   pathname: string;
   onClose: () => void;
 };
+
+const quickLinks = [
+  { href: CONTACT.phoneHref, label: COPY.callNow, icon: Phone, external: false },
+  { href: CONTACT.whatsappHref, label: COPY.whatsappOrder, icon: MessageCircle, external: true },
+  { href: CONTACT.addressHref, label: COPY.getDirections, icon: MapPin, external: true },
+] as const;
 
 export function MobileNav({ open, pathname, onClose }: MobileNavProps) {
   const reduce = useReducedMotion();
@@ -35,72 +38,118 @@ export function MobileNav({ open, pathname, onClose }: MobileNavProps) {
     <AnimatePresence>
       {open ? (
         <motion.div
-          id="mobile-nav"
-          className="fixed inset-0 z-50 flex flex-col bg-background md:hidden"
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: 12 }}
-          transition={{ duration: 0.28, ease: easeOut }}
+          className="fixed inset-0 z-50 md:hidden"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
         >
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-neon/20 to-transparent" aria-hidden />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-lime/10 to-transparent" aria-hidden />
-          <div className="relative flex items-center justify-between gap-3 border-b border-line px-4 py-4">
-            <Link href={ROUTES.home} className="inline-flex items-center gap-2.5" aria-label={COPY.logoAlt} onClick={onClose}>
-              <Image src={ASSETS.brand.mark} alt="" width={40} height={40} className="size-10" />
-              <span className="font-display text-xl font-black uppercase tracking-wide">
-                {SITE.nameUpper}
-                <sup className="ml-0.5 text-[0.45em] font-bold">{'\u2122'}</sup>
-              </span>
-            </Link>
-            <button
-              type="button"
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line"
-              onClick={onClose}
-            >
-              <X className="size-5" aria-hidden />
-              <span className="sr-only">{COPY.closeMenu}</span>
-            </button>
-          </div>
-          <nav aria-label={COPY.primaryNav} className="relative flex flex-1 flex-col px-4 pb-8 pt-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-lime">{COPY.primaryNav}</p>
-            <ul className="mt-5 space-y-1">
-              {NAV_LINKS.map((link, index) => {
-                const active = isActive(pathname, link.href);
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className={cn(
-                        'group flex min-h-14 items-center justify-between border-b border-line/80 py-3 transition',
-                        active ? 'text-neon' : 'text-foreground hover:text-neon',
-                      )}
+          <button
+            type="button"
+            className="absolute inset-0 bg-background/70 backdrop-blur-sm"
+            aria-label={COPY.closeMenu}
+            onClick={onClose}
+          />
+          <motion.nav
+            id="mobile-nav"
+            aria-label={COPY.primaryNav}
+            className="absolute inset-y-0 right-0 z-10 flex w-[min(100%,22rem)] flex-col border-l border-neon/25 bg-surface shadow-[-24px_0_60px_rgba(0,0,0,0.55)]"
+            variants={reduce ? undefined : sheet}
+            initial={reduce ? false : 'hidden'}
+            animate="show"
+            exit={reduce ? undefined : 'exit'}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+              <div>
+                <p className="font-display text-lg font-black uppercase tracking-wide text-foreground">
+                  {SITE.nameUpper}
+                </p>
+                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-lime">
+                  {SITE.tagline}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition hover:border-neon/50 hover:text-foreground"
+                onClick={onClose}
+              >
+                <X className="size-4" aria-hidden />
+                <span className="sr-only">{COPY.closeMenu}</span>
+              </button>
+            </div>
+
+            <div className="flex flex-1 flex-col overflow-y-auto px-4 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <ul className="space-y-1.5">
+                {NAV_LINKS.map((link, index) => {
+                  const active = isActive(pathname, link.href);
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className={cn(
+                          'flex min-h-12 items-center justify-between gap-3 rounded-2xl px-4 text-sm font-semibold uppercase tracking-button transition',
+                          active
+                            ? 'bg-neon-deep text-foreground glow-neon'
+                            : 'text-muted hover:bg-surface-raised hover:text-foreground',
+                        )}
+                        onClick={onClose}
+                      >
+                        <span>{link.label}</span>
+                        <span
+                          className={cn(
+                            'font-display text-xs font-bold tabular-nums',
+                            active ? 'text-foreground/80' : 'text-line',
+                          )}
+                          aria-hidden
+                        >
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-6 px-1">
+                <OrderButton variant="solid" withChevron onBeforeOpen={onClose} />
+              </div>
+
+              <div className="mt-auto space-y-4 border-t border-line pt-5">
+                <div className="rounded-2xl border border-lime/25 bg-lime/5 px-4 py-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-lime">{SITE.halal}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{CONTACT.hours}</p>
+                  <a
+                    href={CONTACT.phoneHref}
+                    className="mt-2 inline-flex text-sm font-semibold text-foreground transition hover:text-neon"
+                    onClick={onClose}
+                  >
+                    {CONTACT.phone}
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  {quickLinks.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-background/50 px-2 py-3 text-center transition hover:border-neon/50 hover:bg-surface-raised"
                       onClick={onClose}
                     >
-                      <span className="font-display text-3xl font-black uppercase italic leading-none tracking-wide">
-                        {link.label}
+                      <span className="inline-flex size-9 items-center justify-center rounded-full border border-neon/35 bg-neon/10 text-neon">
+                        <item.icon className="size-4" aria-hidden />
                       </span>
-                      <span
-                        className={cn(
-                          'font-display text-sm font-bold tabular-nums',
-                          active ? 'text-neon' : 'text-muted',
-                        )}
-                        aria-hidden
-                      >
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-8">
-              <OrderButton variant="solid" withChevron onBeforeOpen={onClose} />
+                      <span className="text-[10px] font-semibold uppercase tracking-button text-muted">{item.label}</span>
+                    </a>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between gap-3 px-1 pb-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">{COPY.socialNav}</p>
+                  <SocialLinks size="sm" />
+                </div>
+              </div>
             </div>
-            <div className="mt-auto space-y-4 pt-10">
-              <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{SITE.halal}</p>
-              <SocialLinks />
-            </div>
-          </nav>
+          </motion.nav>
         </motion.div>
       ) : null}
     </AnimatePresence>
