@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: #000000;
+  --color-surface: #0c0c0c;
+  --color-surface-raised: #141414;
+  --color-line: #1f1f1f;
+  --color-foreground: #ffffff;
+  --color-muted: #a3a3a3;
+  --color-lime: #8cde1f;
+  --color-lime-hover: #6bb816;
+  --color-neon: #ff2b2b;
+  --color-neon-deep: #e10600;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), ui-sans-serif, sans-serif;
+  --tracking-eyebrow: 0.22em;
+  --tracking-button: 0.08em;
+  --leading-display: 0.9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: var(--color-background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+}
+
+@utility glow-neon {
+  box-shadow: 0 0 22px color-mix(in srgb, var(--color-neon) 40%, transparent);
+}
+
+@utility animate-ring {
+  animation: ring-spin 18s linear infinite;
+}
+
+@utility animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@utility animate-bar {
+  animation: bar-pulse 3.5s ease-in-out infinite;
+}
+
+@utility animate-poster {
+  animation: poster-in 0.25s ease-out;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bar-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes poster-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--color-background) 82%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ring,
+  .animate-float,
+  .animate-bar,
+  .animate-poster {
+    animation: none;
+  }
+}

@@ -1,0 +1,38 @@
+---
+description: Meatverse color and type tokens
+globs: "**/*.{ts,tsx,css}"
+alwaysApply: false
+---
+
+# Design Tokens
+
+Never hardcode hex values. Use Tailwind token classes. Hex lives only in `src/app/globals.css`.
+
+| Token | Value | Class |
+|---|---|---|
+| Background | `#000000` | `bg-background` |
+| Surface | `#0C0C0C` | `bg-surface` |
+| Surface raised | `#141414` | `bg-surface-raised` |
+| Line | `#1F1F1F` | `border-line` |
+| Text | `#FFFFFF` | `text-foreground` |
+| Muted | `#A3A3A3` | `text-muted` |
+| Lime | `#8CDE1F` | `text-lime`, `bg-lime` |
+| Lime hover | `#6BB816` | `bg-lime-hover` |
+| Neon | `#FF2B2B` | `text-neon`, `border-neon` |
+| Neon deep | `#E10600` | `bg-neon-deep` |
+
+Lime marks the brand. Neon marks action, the accent word, and the active link.
+
+## Typography
+
+| Role | Class |
+|---|---|
+| Display | `font-display font-black uppercase italic leading-display` |
+| Eyebrow | `font-semibold uppercase tracking-eyebrow` |
+| Body | `font-sans text-muted` |
+| Price | `font-display font-bold` |
+| Button | `font-bold uppercase tracking-button` |
+
+```tsx
+<h1 className="font-display text-5xl font-black uppercase italic leading-display text-foreground">
+```

@@ -1,0 +1,41 @@
+import Image from 'next/image';
+import { PosterLightbox } from '@/components/menu/PosterLightbox';
+import { DisplayTitle } from '@/components/motion/DisplayTitle';
+import { PriceList } from '@/components/menu/PriceList';
+import { PageWidth } from '@/components/shared/PageWidth';
+import { COPY } from '@/constants/copy';
+import { SITE } from '@/constants/site';
+import { cn } from '@/lib/utils/cn';
+import type { MenuCategory } from '@/types/menu';
+
+type CategoryViewProps = {
+  category: MenuCategory;
+};
+
+export function CategoryView({ category }: CategoryViewProps) {
+  const storyAlt = `${category.name}, Meatverse`;
+  const boardAlt = `${category.name} menu board, Meatverse`;
+
+  return (
+    <PageWidth className="py-12 lg:py-16">
+      <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.menuEyebrow}</p>
+      <DisplayTitle as="h1" lines={category.titleLines} />
+      <p className="mt-4 max-w-xl text-sm text-muted lg:text-base">{category.hook}</p>
+      <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">
+        <div className={cn(category.foodLeads ? 'order-1 lg:order-2' : 'order-1')}>
+          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-line">
+            <Image src={category.dishImage} alt={storyAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          </div>
+          <div className="mt-4 flex flex-wrap gap-4">
+            <PosterLightbox src={category.dishImage} alt={storyAlt} label={COPY.viewStory} />
+            <PosterLightbox src={category.menuImage} alt={boardAlt} label={COPY.viewMenu} />
+          </div>
+        </div>
+        <div className={cn(category.foodLeads ? 'order-2 lg:order-1' : 'order-2')}>
+          <PriceList items={category.items} addons={category.addons} />
+          <p className="mt-6 text-sm font-semibold uppercase tracking-eyebrow text-lime">{SITE.halal}</p>
+        </div>
+      </div>
+    </PageWidth>
+  );
+}

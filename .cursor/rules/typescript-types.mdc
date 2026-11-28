@@ -1,0 +1,17 @@
+---
+description: TypeScript conventions for Meatverse
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# TypeScript Conventions
+
+Shared types live in `src/types/`:
+
+- `menu.ts` — `MenuCategory`, `MenuItem`, `Combo`, `MenuFilterId`
+- `site.ts` — form fields and contact placeholders
+- `components.ts` — reused component props
+
+- Never use `any`. Use `unknown` and narrow it.
+- Type function parameters and return values.
+- A props interface may sit in the component file only when it has fewer than 5 fields and is not reused.

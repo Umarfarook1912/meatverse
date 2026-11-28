@@ -1,0 +1,14 @@
+---
+description: Next.js App Router patterns for the Meatverse static site
+globs: src/app/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Next.js App Router Patterns
+
+- Default to Server Components. Add `'use client'` only for motion, the mobile sheet, the lightbox, filters, and the static form shell.
+- Export page metadata through `pageMetadata()` in `src/lib/seo/page-metadata.ts`. Titles render as `Page · Meatverse`.
+- Keep `output: 'export'` until Supabase is requested.
+- Dynamic menu routes export `generateStaticParams`.
+- Add `loading.tsx` for route segments that fetch or stream. Root `loading.tsx` and `error.tsx` cover the static shell.
+- Do not add `(auth)` or `(admin)` groups in phase 1.

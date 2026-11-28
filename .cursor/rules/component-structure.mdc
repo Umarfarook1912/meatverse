@@ -1,0 +1,21 @@
+---
+description: Component layout for Meatverse
+globs: src/components/**/*.tsx
+alwaysApply: false
+---
+
+# Component Structure
+
+```
+src/components/
+  layout/     Header, Footer, Logo, MobileNav
+  home/       Hero, SignatureStrip, CategoryGrid, ShawayaLine, ClosingCta
+  menu/       MenuCard, MenuExplorer, PriceList, PosterLightbox, CategoryView
+  motion/     Reveal, DisplayTitle, variants
+  shared/     PageWidth, SurfaceCard, OrderButton, StaticForm
+```
+
+- One component per file, PascalCase, named exports.
+- Tailwind only. Use `cn()` for conditional classes.
+- Keep each file under 200 lines.
+- Types that are reused live in `src/types/`.

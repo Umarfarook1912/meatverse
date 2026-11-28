@@ -1,0 +1,32 @@
+---
+description: Core development standards for the Meatverse static site
+alwaysApply: true
+---
+
+# Global Development Standards
+
+## Code Structure
+- Understand existing code before writing new code.
+- Reuse existing components, functions, and utilities.
+- Keep every file under **200 lines**; split large files into smaller focused modules.
+- Keep components focused on a single responsibility.
+
+## No Magic Values
+- Never hardcode colors — use design tokens.
+- Never hardcode font families, sizes, or weights — use typography tokens.
+- Never hardcode public asset paths — use `src/constants/assets.ts`.
+- Never hardcode UI strings, labels, or route paths — use `src/constants/`.
+- Never hardcode application routes — use `src/constants/routes.ts`.
+
+## Styling
+- Never use inline styles — use Tailwind utility classes or design tokens.
+- Use `cn()` from `src/lib/utils/cn.ts` for conditional classes.
+- Follow mobile-first responsive design (base styles → sm → md → lg).
+
+## TypeScript
+- Keep shared types in `src/types/`.
+- Use strict TypeScript; avoid `any`.
+
+## Quality
+- Use semantic HTML, accessible names, and keyboard support.
+- Phase 1 is static. Do not add Supabase, auth, or a fake form success state.
