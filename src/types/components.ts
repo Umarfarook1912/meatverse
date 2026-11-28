@@ -20,6 +20,31 @@ export type DisplayTitleProps = {
 
 export type OrderButtonProps = {
   withChevron?: boolean;
+  variant?: 'solid' | 'outline';
+  size?: 'md' | 'lg';
+};
+
+export type Clip = {
+  video: string;
+  poster: string;
+};
+
+export type LoopVideoProps = Clip & {
+  alt: string;
+  sizes: string;
+};
+
+export type ClipTileProps = {
+  clip: Clip;
+  label: string;
+  alt: string;
+  sizes: string;
+  className?: string;
+  children?: ReactNode;
+};
+
+export type ContactListProps = {
+  compact?: boolean;
 };
 
 export type PosterLightboxProps = {

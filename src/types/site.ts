@@ -7,8 +7,9 @@ export type FormField = {
   autoComplete: string;
 };
 
-export type ContactPlaceholder = {
+export type ContactDetail = {
   id: string;
   label: string;
   value: string;
+  href?: string;
 };

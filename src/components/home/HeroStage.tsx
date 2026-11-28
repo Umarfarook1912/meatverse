@@ -1,50 +1,57 @@
+'use client';
+
 import Image from 'next/image';
-import { HERO_IMAGE } from '@/constants/assets';
+import { motion, useReducedMotion } from 'framer-motion';
+import { OrbitRing } from '@/components/home/OrbitRing';
+import { easeOut } from '@/components/motion/variants';
+import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
 
+const crumbs = [
+  { top: '8%', left: '30%', size: 14, delay: '0s' },
+  { top: '14%', left: '44%', size: 8, delay: '1.2s' },
+  { top: '4%', left: '58%', size: 10, delay: '2.4s' },
+  { top: '22%', left: '18%', size: 9, delay: '0.6s' },
+  { top: '30%', left: '88%', size: 12, delay: '1.8s' },
+  { top: '52%', left: '92%', size: 8, delay: '3s' },
+  { top: '74%', left: '84%', size: 10, delay: '0.9s' },
+  { top: '78%', left: '14%', size: 7, delay: '2.1s' },
+  { top: '60%', left: '6%', size: 11, delay: '1.5s' },
+  { top: '86%', left: '62%', size: 9, delay: '2.7s' },
+] as const;
+
 export function HeroStage() {
+  const reduce = useReducedMotion();
+
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-xl">
-      <div className="pointer-events-none absolute inset-x-8 top-16 h-px bg-lime/80 animate-bar" aria-hidden />
-      <div className="pointer-events-none absolute inset-x-12 top-1/3 h-px bg-neon/70 animate-bar" aria-hidden />
-      <div className="animate-float relative h-full">
+    <motion.div
+      className="relative mx-auto aspect-square w-full max-w-[24rem] sm:max-w-[34rem] lg:max-w-none"
+      initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.9, delay: 0.2, ease: easeOut }}
+    >
+      <div className="animate-glow absolute left-1/2 top-1/2 size-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon/25 blur-3xl" aria-hidden />
+      <OrbitRing layer="back" />
+      <div className="animate-float absolute inset-x-[11%] inset-y-[16%]">
         <Image
-          src={HERO_IMAGE}
+          src={ASSETS.hero.burger}
           alt={COPY.heroImageAlt}
           fill
           priority
-          sizes="(min-width: 1024px) 40vw, 100vw"
-          className="object-contain object-center"
+          sizes="(min-width: 1024px) 45vw, 90vw"
+          className="object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.75)]"
         />
       </div>
-      <div className="pointer-events-none absolute inset-[8%] text-neon animate-ring" aria-hidden>
-        <svg viewBox="0 0 200 200" className="h-full w-full">
-          <ellipse
-            cx="100"
-            cy="100"
-            rx="86"
-            ry="32"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            transform="rotate(-18 100 100)"
-          />
-        </svg>
-      </div>
-      <div className="pointer-events-none absolute inset-[4%] text-lime animate-ring" aria-hidden>
-        <svg viewBox="0 0 200 200" className="h-full w-full opacity-80">
-          <ellipse
-            cx="100"
-            cy="100"
-            rx="70"
-            ry="46"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.1"
-            transform="rotate(24 100 100)"
-          />
-        </svg>
-      </div>
-    </div>
+      <OrbitRing layer="front" />
+      {crumbs.map((crumb) => (
+        <span
+          key={`${crumb.top}-${crumb.left}`}
+          className="animate-crumb absolute rounded-[42%_58%_50%_50%] bg-crumb shadow-[inset_-2px_-2px_0_rgba(0,0,0,0.25)]"
+          style={{ top: crumb.top, left: crumb.left, width: crumb.size, height: crumb.size, animationDelay: crumb.delay }}
+          aria-hidden
+        />
+      ))}
+      <div className="animate-glow absolute bottom-[9%] left-1/2 h-5 w-1/2 -translate-x-1/2 rounded-[50%] bg-neon/40 blur-xl" aria-hidden />
+    </motion.div>
   );
 }

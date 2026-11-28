@@ -3,7 +3,7 @@ export type TitleLine = {
   accent: boolean;
 };
 
-export type MenuBadge = 'bestseller' | 'best-value' | 'most-ordered' | 'family';
+export type MenuBadge = 'bestseller' | 'best-value' | 'most-ordered' | 'family' | 'starter' | 'entry-pick';
 
 export type MenuFilterId =
   | 'all'
@@ -30,6 +30,7 @@ export type MenuCategory = {
   filter: Exclude<MenuFilterId, 'all'>;
   menuImage: string;
   dishImage: string;
+  photo: string;
   titleLines: readonly TitleLine[];
   foodLeads: boolean;
   items: readonly MenuItem[];

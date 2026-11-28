@@ -23,8 +23,15 @@ export function CategoryView({ category }: CategoryViewProps) {
       <p className="mt-4 max-w-xl text-sm text-muted lg:text-base">{category.hook}</p>
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">
         <div className={cn(category.foodLeads ? 'order-1 lg:order-2' : 'order-1')}>
-          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-line">
-            <Image src={category.dishImage} alt={storyAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-neon/30 glow-neon">
+            <Image
+              src={category.photo}
+              alt={storyAlt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover transition duration-700 group-hover:scale-105"
+            />
           </div>
           <div className="mt-4 flex flex-wrap gap-4">
             <PosterLightbox src={category.dishImage} alt={storyAlt} label={COPY.viewStory} />

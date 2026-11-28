@@ -1,5 +1,5 @@
 import { CONTACT } from '@/constants/site';
-import type { ContactPlaceholder, FormField } from '@/types/site';
+import type { ContactDetail, FormField } from '@/types/site';
 import type { MenuBadge, MenuFilter } from '@/types/menu';
 
 export const COPY = {
@@ -21,7 +21,7 @@ export const COPY = {
   heroLine3: 'Burger',
   heroBody:
     'Our signature crispy chicken burger — crunchy, juicy and packed with bold Meatverse flavour.',
-  heroImageAlt: 'Zinger burger, Meatverse',
+  heroImageAlt: 'Zinger burger floating in a red neon ring, Meatverse',
   logoAlt: 'Meatverse',
   badgeAlt: 'Meatverse, Taste Beyond Earth',
   signatureEyebrow: 'The crunch',
@@ -70,17 +70,24 @@ export const COPY = {
   contactEyebrow: 'Contact',
   contactTitle1: 'Order',
   contactTitle2: 'now',
-  contactBody: 'Order Now lands here. The map pin is Meatverse. Phone, address, and hours are still waiting on the client.',
+  contactBody: 'Call or WhatsApp to order, or drop in on Palani Road. We are open every evening.',
   mapTitle: 'Meatverse on Google Maps',
   crunchEyebrow: 'Hot out of the fryer',
   crunchTitle1: 'Crunch',
   crunchTitle2: 'on camera',
-  crunchyAlt: 'Crunchy fried chicken, Meatverse',
-  wingsAlt: 'Crispy chicken wings, Meatverse',
-  friesAlt: 'Hot fries, Meatverse',
-  crunchyLabel: 'Crunchy chicken',
-  wingsLabel: 'Wings',
+  crunchBody: 'Every order is fried fresh when you ask for it. This is what lands on your tray.',
   friesLabel: 'Fries',
+  wingsLabel: 'Wing Storm',
+  zingerLabel: 'Zinger Burger',
+  popLabel: 'Pop Blast',
+  shawayaLabel: 'Shawaya',
+  visitEyebrow: 'Visit us',
+  visitTitle1: 'Find us in',
+  visitTitle2: 'Dindigul',
+  callNow: 'Call now',
+  whatsappOrder: 'WhatsApp',
+  getDirections: 'Directions',
+  openToday: 'Open every evening',
   contactNotice: 'Messages are not stored yet. This form does not send.',
   sendMessage: 'Send message',
   registerEyebrow: 'Register',
@@ -102,8 +109,19 @@ export const BADGE_LABEL: Record<MenuBadge, string> = {
   bestseller: 'Bestseller',
   'best-value': 'Best value',
   'most-ordered': 'Most ordered',
-  family: 'Family',
+  family: 'Family pick',
+  starter: 'Starter',
+  'entry-pick': 'Entry pick',
 };
+
+export const MARQUEE_ITEMS: readonly string[] = [
+  COPY.halal,
+  'Zinger burgers',
+  'No-bun burgers',
+  'Shawaya',
+  'Crispy wings',
+  COPY.freshlyFried,
+];
 
 export const MENU_FILTERS: readonly MenuFilter[] = [
   { id: 'all', label: 'All' },
@@ -129,9 +147,10 @@ export const CONTACT_FIELDS: readonly FormField[] = [
   { id: 'message', label: 'Message', type: 'textarea', autoComplete: 'off' },
 ];
 
-export const CONTACT_PLACEHOLDERS: readonly ContactPlaceholder[] = [
-  { id: 'phone', label: 'Phone', value: CONTACT.phone },
-  { id: 'whatsapp', label: 'WhatsApp', value: CONTACT.whatsapp },
-  { id: 'address', label: 'Address', value: CONTACT.address },
+export const CONTACT_DETAILS: readonly ContactDetail[] = [
+  { id: 'address', label: 'Address', value: CONTACT.address, href: CONTACT.addressHref },
   { id: 'hours', label: 'Hours', value: CONTACT.hours },
+  { id: 'phone', label: 'Phone', value: CONTACT.phone, href: CONTACT.phoneHref },
+  { id: 'whatsapp', label: 'WhatsApp', value: CONTACT.whatsapp, href: CONTACT.whatsappHref },
+  { id: 'instagram', label: 'Instagram', value: CONTACT.instagram, href: CONTACT.instagramHref },
 ];

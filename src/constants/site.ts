@@ -11,10 +11,18 @@ export const CURRENCY = {
 } as const;
 
 export const CONTACT = {
-  phone: 'TODO',
-  whatsapp: 'TODO',
-  address: 'TODO',
-  hours: 'TODO',
+  about:
+    'An evening fast-food and fried chicken spot in Dindigul, known for zinger burgers, no-bun burgers, shawaya and fried chicken.',
+  phone: '+91 97150 86140',
+  phoneHref: 'tel:+919715086140',
+  whatsapp: 'Chat on WhatsApp',
+  whatsappHref: 'https://wa.me/919715086140',
+  address:
+    'Sona Tower, 88, Palani Rd (opposite Sona Tower & Vishwa Biriyani), New Agraharam, Begambur, Dindigul, Tamil Nadu 624001',
+  addressHref: 'https://www.google.com/search?kgmid=%2Fg%2F11z2xctthv',
+  hours: 'Monday \u2013 Sunday, 5:00 PM \u2013 10:30 PM',
+  instagram: '@meat_verse',
+  instagramHref: 'https://www.instagram.com/meat_verse/',
 } as const;
 
 export const MAP_EMBED_SRC =
