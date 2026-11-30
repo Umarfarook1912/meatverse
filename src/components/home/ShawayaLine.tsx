@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import { Reveal } from '@/components/motion/Reveal';
+import { RevealGroup, RevealItem } from '@/components/motion/Reveal';
 import { DisplayTitle } from '@/components/motion/DisplayTitle';
 import { ClipTile } from '@/components/shared/ClipTile';
 import { PageWidth } from '@/components/shared/PageWidth';
@@ -18,23 +18,27 @@ export function ShawayaLine() {
   return (
     <section className="border-t border-line py-12 md:py-24 lg:py-24">
       <PageWidth>
-        <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.shawayaEyebrow}</p>
-          <DisplayTitle lines={[{ text: COPY.shawayaTitle1, accent: false }, { text: COPY.shawayaTitle2, accent: true }]} />
-        </Reveal>
+        <RevealGroup>
+          <RevealItem>
+            <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.shawayaEyebrow}</p>
+            <DisplayTitle lines={[{ text: COPY.shawayaTitle1, accent: false }, { text: COPY.shawayaTitle2, accent: true }]} />
+          </RevealItem>
+        </RevealGroup>
         <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-2">
-          <Reveal>
-            <ClipTile
-              clip={ASSETS.clips.shawaya}
-              label={COPY.shawayaLabel}
-              alt={`${COPY.shawayaLabel}, Meatverse`}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="aspect-[16/10] h-full w-full md:aspect-[4/3]"
-            />
-          </Reveal>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-5">
+          <RevealGroup>
+            <RevealItem>
+              <ClipTile
+                clip={ASSETS.clips.shawaya}
+                label={COPY.shawayaLabel}
+                alt={`${COPY.shawayaLabel}, Meatverse`}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="aspect-[16/10] h-full w-full md:aspect-[4/3]"
+              />
+            </RevealItem>
+          </RevealGroup>
+          <RevealGroup className="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-5">
             {cards.map((card) => (
-              <Reveal key={card.slug}>
+              <RevealItem key={card.slug}>
                 <Link
                   href={categoryPath(card.slug)}
                   className="group grid h-full overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-neon/60 hover:glow-neon md:grid-cols-[2fr_3fr]"
@@ -57,9 +61,9 @@ export function ShawayaLine() {
                     </span>
                   </div>
                 </Link>
-              </Reveal>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </PageWidth>
     </section>

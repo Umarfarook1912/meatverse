@@ -15,6 +15,12 @@ export type BackLinkProps = {
 export type RevealProps = {
   children: ReactNode;
   className?: string;
+  delay?: number;
+};
+
+export type RevealGroupProps = {
+  children: ReactNode;
+  className?: string;
 };
 
 export type DisplayTitleProps = {

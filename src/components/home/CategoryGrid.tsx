@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import { Reveal } from '@/components/motion/Reveal';
+import { RevealGroup, RevealItem } from '@/components/motion/Reveal';
 import { DisplayTitle } from '@/components/motion/DisplayTitle';
 import { PageWidth } from '@/components/shared/PageWidth';
 import { COPY } from '@/constants/copy';
@@ -14,13 +14,15 @@ export function CategoryGrid() {
   return (
     <section className="relative border-t border-line py-12 md:py-24 lg:py-24">
       <PageWidth>
-        <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.categoriesEyebrow}</p>
-          <DisplayTitle lines={[{ text: COPY.categoriesTitle1, accent: false }, { text: COPY.categoriesTitle2, accent: true }]} />
-        </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-3">
+        <RevealGroup>
+          <RevealItem>
+            <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.categoriesEyebrow}</p>
+            <DisplayTitle lines={[{ text: COPY.categoriesTitle1, accent: false }, { text: COPY.categoriesTitle2, accent: true }]} />
+          </RevealItem>
+        </RevealGroup>
+        <RevealGroup className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-3">
           {MENU.map((category) => (
-            <Reveal key={category.slug}>
+            <RevealItem key={category.slug}>
               <Link
                 href={categoryPath(category.slug)}
                 className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-neon/60 hover:glow-neon"
@@ -47,9 +49,9 @@ export function CategoryGrid() {
                   </span>
                 </div>
               </Link>
-            </Reveal>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </PageWidth>
     </section>
   );
