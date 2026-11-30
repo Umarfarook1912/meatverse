@@ -3,13 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, User } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Logo } from '@/components/layout/Logo';
+import { MenuDropdown } from '@/components/layout/MenuDropdown';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { PageWidth } from '@/components/shared/PageWidth';
 import { OrderButton } from '@/components/shared/OrderButton';
 import { COPY } from '@/constants/copy';
-import { NAV_LINKS, REGISTER_LABEL } from '@/constants/nav';
+import { NAV_LINKS } from '@/constants/nav';
 import { ROUTES } from '@/constants/routes';
 import { isActive } from '@/lib/nav/is-active';
 import { cn } from '@/lib/utils/cn';
@@ -20,53 +21,56 @@ export function Header() {
   const open = openPath === pathname;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-background">
-      <PageWidth className="flex h-18 items-center justify-between gap-3">
-        <Logo />
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 lg:block" aria-label={COPY.primaryNav}>
-          <ul className="flex items-center gap-6">
-            {NAV_LINKS.map((link) => {
-              const active = isActive(pathname, link.href);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'relative inline-flex min-h-11 items-center text-sm font-medium',
-                      active ? 'text-neon' : 'text-foreground hover:text-muted',
-                    )}
-                  >
-                    {link.label}
-                    {active ? <span className="absolute inset-x-0 bottom-2 h-0.5 bg-neon" /> : null}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href={ROUTES.register}
-            className="hidden min-h-11 items-center gap-2 text-sm font-medium text-foreground md:inline-flex"
-          >
-            <User className="size-4" aria-hidden />
-            {REGISTER_LABEL}
-          </Link>
-          <OrderButton />
-          <button
-            type="button"
-            className="inline-flex size-11 items-center justify-center lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpenPath(pathname)}
-          >
-            <Menu className="size-5" aria-hidden />
-            <span className="sr-only">{COPY.openMenu}</span>
-          </button>
-        </div>
-      </PageWidth>
+    <>
+      <header className="sticky top-0 z-40 border-b border-line bg-background/85 backdrop-blur-md">
+        <PageWidth className="flex h-18 items-center justify-between gap-3">
+          <Logo />
+          <nav className="ml-auto hidden md:block" aria-label={COPY.primaryNav}>
+            <ul className="flex items-center gap-2 lg:gap-5 xl:gap-8">
+              {NAV_LINKS.map((link) => {
+                const active = isActive(pathname, link.href);
+                if (link.href === ROUTES.menu) {
+                  return (
+                    <li key={link.href}>
+                      <MenuDropdown href={link.href} label={link.label} active={active} />
+                    </li>
+                  );
+                }
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(
+                        'relative inline-flex min-h-11 items-center whitespace-nowrap text-xs font-medium transition lg:text-sm',
+                        active ? 'text-neon' : 'text-foreground hover:text-neon',
+                      )}
+                    >
+                      {link.label}
+                      {active ? <span className="absolute inset-x-0 bottom-1.5 h-0.5 rounded-full bg-neon glow-neon" /> : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <div className="flex items-center gap-2 sm:gap-4 md:ml-2 lg:ml-2">
+            <span className="hidden h-6 w-px bg-line md:block" aria-hidden />
+            <OrderButton variant="outline" />
+            <button
+              type="button"
+              className="inline-flex size-11 items-center justify-center md:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpenPath(pathname)}
+            >
+              <Menu className="size-5" aria-hidden />
+              <span className="sr-only">{COPY.openMenu}</span>
+            </button>
+          </div>
+        </PageWidth>
+      </header>
       <MobileNav open={open} pathname={pathname} onClose={() => setOpenPath(null)} />
-    </header>
+    </>
   );
 }

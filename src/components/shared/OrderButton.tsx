@@ -1,20 +1,32 @@
-import Link from 'next/link';
+'use client';
+
 import { ChevronRight } from 'lucide-react';
+import { useBulkOrder } from '@/components/order/BulkOrderProvider';
 import { ORDER_LABEL } from '@/constants/nav';
-import { ROUTES } from '@/constants/routes';
 import { cn } from '@/lib/utils/cn';
 import type { OrderButtonProps } from '@/types/components';
 
-export function OrderButton({ withChevron = false }: OrderButtonProps) {
+export function OrderButton({ withChevron = false, variant = 'solid', size = 'md', onBeforeOpen }: OrderButtonProps) {
+  const { open } = useBulkOrder();
+
   return (
-    <Link
-      href={ROUTES.contact}
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={() => {
+        onBeforeOpen?.();
+        open();
+      }}
       className={cn(
-        'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-neon-deep px-5 text-sm font-bold uppercase tracking-button text-foreground glow-neon transition hover:bg-neon',
+        'inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold uppercase tracking-button text-foreground transition duration-300',
+        size === 'lg' ? 'min-h-12 px-6 text-sm md:min-h-14 md:px-8 md:text-base' : 'px-4 text-xs sm:px-5 sm:text-sm',
+        variant === 'solid'
+          ? 'bg-neon-deep glow-neon hover:-translate-y-0.5 hover:bg-neon'
+          : 'neon-outline bg-background/60 hover:bg-neon-deep',
       )}
     >
       {ORDER_LABEL}
       {withChevron ? <ChevronRight className="size-4" aria-hidden /> : null}
-    </Link>
+    </button>
   );
 }

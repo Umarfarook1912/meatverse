@@ -1,7 +1,6 @@
 export const ASSETS = {
   brand: {
-    wordmark: '/brand/logo-wordmark.jpeg',
-    badge: '/brand/logo-badge.jpeg',
+    mark: '/brand/logo-mark.webp',
   },
   menu: {
     wingStorm: '/menu/wing-storm.jpeg',
@@ -14,13 +13,6 @@ export const ASSETS = {
     shawaya: '/menu/shawaya.jpeg',
     infusedShawaya: '/menu/infused-shawaya.jpeg',
   },
-  generated: {
-    heroBurger: '/generated/hero-burger.jpg',
-    crunchyChicken: '/generated/crunchy-chicken.jpg',
-    wings: '/generated/crunchy-wings.jpg',
-    fries: '/generated/fries.jpg',
-    friesVideo: '/generated/fries.mp4',
-  },
   dishes: {
     wingStorm: '/dishes/wing-storm.jpeg',
     popBlast: '/dishes/pop-blast.jpeg',
@@ -32,7 +24,27 @@ export const ASSETS = {
     shawaya: '/dishes/shawaya.jpeg',
     infusedShawaya: '/dishes/infused-shawaya.jpeg',
   },
+  /** AI food photos on black and red neon. The posters above stay for the lightboxes. */
+  photos: {
+    wingStorm: '/generated/menu/wing-storm.webp',
+    popBlast: '/generated/menu/pop-blast.webp',
+    cometLollipop: '/generated/menu/comet-lollipop.webp',
+    zinger: '/generated/menu/zinger.webp',
+    friedChicken: '/generated/menu/fried-chicken.webp',
+    tendernauts: '/generated/menu/tendernauts.webp',
+    nashville: '/generated/menu/nashville.webp',
+    shawaya: '/generated/menu/shawaya.webp',
+    infusedShawaya: '/generated/menu/infused-shawaya.webp',
+  },
+  hero: {
+    scene: '/generated/hero-scene.webp',
+    burger: '/generated/hero-burger.webp',
+  },
+  clips: {
+    fries: { video: '/generated/clips/fries.mp4', poster: '/generated/clips/fries.webp' },
+    wings: { video: '/generated/clips/wings.mp4', poster: '/generated/clips/wings.webp' },
+    zinger: { video: '/generated/clips/zinger.mp4', poster: '/generated/clips/zinger.webp' },
+    popBlast: { video: '/generated/clips/pop-blast.mp4', poster: '/generated/clips/pop-blast.webp' },
+    shawaya: { video: '/generated/clips/shawaya.mp4', poster: '/generated/clips/shawaya.webp' },
+  },
 } as const;
-
-/** Isolated Zinger on black, generated to match ref 1. The menu boards stay on the menu pages. */
-export const HERO_IMAGE = ASSETS.generated.heroBurger;

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Barlow_Condensed, Inter } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { BulkOrderProvider } from '@/components/order/BulkOrderProvider';
+import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
 import { SITE } from '@/constants/site';
 import './globals.css';
@@ -26,7 +28,10 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.name}`,
   },
   description: SITE.tagline,
-  icons: { icon: '/brand/logo-badge.jpeg' },
+  icons: {
+    icon: [{ url: ASSETS.brand.mark, type: 'image/webp' }],
+    apple: ASSETS.brand.mark,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -39,9 +44,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           {COPY.skip}
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <BulkOrderProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </BulkOrderProvider>
       </body>
     </html>
   );

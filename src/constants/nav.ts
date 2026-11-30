@@ -9,5 +9,4 @@ export const NAV_LINKS = [
   { href: ROUTES.contact, label: 'Contact' },
 ] as const;
 
-export const REGISTER_LABEL = 'Register';
 export const ORDER_LABEL = 'Order Now';

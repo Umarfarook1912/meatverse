@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react';
 import type { MenuCategory, MenuItem, TitleLine } from '@/types/menu';
-import type { FormField } from '@/types/site';
 
 export type PageWidthProps = {
   children: ReactNode;
+  className?: string;
+};
+
+export type BackLinkProps = {
+  href: string;
+  label: string;
   className?: string;
 };
 
@@ -14,12 +19,34 @@ export type RevealProps = {
 
 export type DisplayTitleProps = {
   lines: readonly TitleLine[];
-  size?: 'hero' | 'section';
   as?: 'h1' | 'h2';
 };
 
 export type OrderButtonProps = {
   withChevron?: boolean;
+  variant?: 'solid' | 'outline';
+  size?: 'md' | 'lg';
+  onBeforeOpen?: () => void;
+};
+
+export type Clip = {
+  video: string;
+  poster: string;
+};
+
+export type LoopVideoProps = Clip & {
+  alt: string;
+  sizes: string;
+  className?: string;
+};
+
+export type ClipTileProps = {
+  clip: Clip;
+  label: string;
+  alt: string;
+  sizes: string;
+  className?: string;
+  children?: ReactNode;
 };
 
 export type PosterLightboxProps = {
@@ -30,6 +57,7 @@ export type PosterLightboxProps = {
 
 export type MenuCardProps = {
   category: MenuCategory;
+  compact?: boolean;
 };
 
 export type PriceListProps = {
@@ -37,11 +65,6 @@ export type PriceListProps = {
   addons?: readonly MenuItem[];
 };
 
-export type StaticFormProps = {
-  fields: readonly FormField[];
-  submitLabel: string;
-  notice: string;
-};
 
 export type SurfaceCardProps = {
   children: ReactNode;
