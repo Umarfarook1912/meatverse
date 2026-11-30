@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Barlow_Condensed, Inter } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { LoaderProvider } from '@/components/layout/LoaderProvider';
+import { LogoLoader } from '@/components/layout/LogoLoader';
 import { BulkOrderProvider } from '@/components/order/BulkOrderProvider';
 import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
@@ -45,9 +47,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {COPY.skip}
         </a>
         <BulkOrderProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <LoaderProvider>
+            <LogoLoader />
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+          </LoaderProvider>
         </BulkOrderProvider>
       </body>
     </html>

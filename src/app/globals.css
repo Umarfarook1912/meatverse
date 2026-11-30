@@ -73,6 +73,14 @@
   animation: slow-zoom 18s ease-in-out infinite alternate;
 }
 
+@utility animate-logo-pulse {
+  animation: logo-pulse 1.4s ease-in-out infinite;
+}
+
+@utility animate-logo-bar {
+  animation: logo-bar 1.4s ease-in-out infinite;
+}
+
 @utility glow-text {
   text-shadow: 0 0 24px color-mix(in srgb, var(--color-neon) 55%, transparent);
 }
@@ -146,6 +154,30 @@
   }
 }
 
+@keyframes logo-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes logo-bar {
+  0%,
+  100% {
+    transform: scaleX(0.55);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
 dialog::backdrop {
   background: color-mix(in srgb, var(--color-background) 82%, transparent);
 }
@@ -161,7 +193,9 @@ dialog::backdrop {
   .animate-crumb,
   .animate-glow,
   .animate-marquee,
-  .animate-zoom {
+  .animate-zoom,
+  .animate-logo-pulse,
+  .animate-logo-bar {
     animation: none;
   }
 }

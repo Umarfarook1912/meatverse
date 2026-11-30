@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { OrbitRing } from '@/components/home/OrbitRing';
+import { useLoaderReady } from '@/components/layout/LoaderProvider';
 import { easeOut } from '@/components/motion/variants';
 import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
@@ -22,13 +23,15 @@ const crumbs = [
 
 export function HeroStage() {
   const reduce = useReducedMotion();
+  const ready = useLoaderReady();
+  const play = reduce || ready;
 
   return (
     <motion.div
       className="relative mx-auto aspect-square w-full max-w-[16.5rem] md:max-w-none lg:max-w-none"
       initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.9, delay: 0.2, ease: easeOut }}
+      animate={play ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.9, delay: play ? 0.2 : 0, ease: easeOut }}
     >
       <div className="animate-glow absolute left-1/2 top-1/2 size-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon/25 blur-3xl" aria-hidden />
       <OrbitRing layer="back" />
