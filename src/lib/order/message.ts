@@ -9,7 +9,7 @@ function labelOf<T extends { id: string; label: string }>(options: readonly T[],
   return options.find((option) => option.id === id)?.label ?? id;
 }
 
-export function buildWhatsAppMessage(input: EnquiryInput): string {
+function buildWhatsAppMessage(input: EnquiryInput): string {
   const phone = normalizeIndianPhone(input.phone) ?? input.phone.trim();
   const lines: string[] = [
     'Meatverse — Bulk / Event Order Enquiry',

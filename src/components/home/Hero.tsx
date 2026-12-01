@@ -1,12 +1,15 @@
 import Image from 'next/image';
 import { HeroCopy } from '@/components/home/HeroCopy';
+import { MobileHero } from '@/components/home/MobileHero';
 import { HeroStage } from '@/components/home/HeroStage';
 import { PageWidth } from '@/components/shared/PageWidth';
 import { ASSETS } from '@/constants/assets';
 
 export function Hero() {
   return (
-    <section className="relative isolate flex items-center overflow-hidden py-8 md:min-h-[calc(100svh-4.5rem)] md:py-6 lg:min-h-[calc(100svh-4.5rem)] lg:py-6">
+    <>
+      <MobileHero />
+      <section className="relative isolate hidden items-center overflow-hidden py-8 md:flex md:min-h-[calc(100svh-4.5rem)] md:py-6 lg:min-h-[calc(100svh-4.5rem)] lg:py-6">
       <div className="absolute inset-0 -z-10" aria-hidden>
         <Image
           src={ASSETS.hero.scene}
@@ -24,5 +27,6 @@ export function Hero() {
         <HeroStage />
       </PageWidth>
     </section>
+    </>
   );
 }

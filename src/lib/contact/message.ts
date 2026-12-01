@@ -2,7 +2,7 @@ import { CONTACT_ENQUIRY_TYPES } from '@/constants/contact';
 import { formatIndianPhone, normalizeIndianPhone } from '@/lib/order/phone';
 import type { ContactEnquiryInput } from '@/types/contact';
 
-export function buildContactWhatsAppMessage(input: ContactEnquiryInput): string {
+function buildContactWhatsAppMessage(input: ContactEnquiryInput): string {
   const phone = normalizeIndianPhone(input.phone) ?? input.phone.trim();
   const lines = [
     'Meatverse — Contact enquiry',

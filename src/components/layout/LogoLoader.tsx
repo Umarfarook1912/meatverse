@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLoaderComplete } from '@/components/layout/LoaderProvider';
-import { ASSETS } from '@/constants/assets';
+import { LoaderLogoMark } from '@/components/layout/LoaderLogoMark';
 import { COPY } from '@/constants/copy';
 import { LOADER_DURATION_MS, LOADER_FADE_MS } from '@/constants/loader';
 import { SITE } from '@/constants/site';
@@ -44,14 +43,7 @@ export function LogoLoader() {
         >
           <span className="sr-only">{COPY.logoLoading}</span>
           <div className="flex flex-col items-center gap-5">
-            <Image
-              src={ASSETS.brand.mark}
-              alt=""
-              width={112}
-              height={112}
-              priority
-              className="size-20 animate-logo-pulse sm:size-28"
-            />
+            <LoaderLogoMark className="animate-logo-pulse" />
             <p className="font-display text-3xl font-black uppercase tracking-wide text-foreground sm:text-5xl">
               {SITE.nameUpper}
               <sup className="ml-0.5 text-[0.45em] font-bold">{'\u2122'}</sup>
