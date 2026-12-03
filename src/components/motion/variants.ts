@@ -14,11 +14,6 @@ export const revealItem: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: easeOut } },
 };
 
-export const rise: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeOut } },
-};
-
 export const sheet: Variants = {
   hidden: { x: '100%' },
   show: { x: 0, transition: { duration: 0.25, ease: easeOut } },

@@ -1,21 +1,18 @@
-'use client';
-
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
 import { HeroStage } from '@/components/home/HeroStage';
-import { useLoaderReady } from '@/components/layout/LoaderProvider';
-import { easeOut } from '@/components/motion/variants';
 import { OrderButton } from '@/components/shared/OrderButton';
 import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
 import { SITE } from '@/constants/site';
 
+/** Entrance timing as CSS variables. The hero is plain HTML and animates in with CSS, so it never waits for hydration. */
+function rise(y: number, duration: number, delay: number): CSSProperties {
+  return { '--rise-y': `${y}px`, '--rise-dur': `${duration}s`, '--rise-delay': `${delay}s` } as CSSProperties;
+}
+
 /** Phone-only home hero. Hidden from md and up so tablet and desktop stay unchanged. */
 export function MobileHero() {
-  const reduce = useReducedMotion();
-  const ready = useLoaderReady();
-  const play = reduce || ready;
-
   return (
     <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden md:hidden">
       <div className="absolute inset-0 -z-10" aria-hidden>
@@ -24,6 +21,7 @@ export function MobileHero() {
           alt=""
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="animate-zoom object-cover object-[center_28%]"
         />
@@ -36,56 +34,38 @@ export function MobileHero() {
       </div>
 
       <div className="relative z-10 shrink-0 px-4 pb-6 pt-1">
-        <motion.h1
-          className="font-display text-[clamp(2.75rem,12.5vw,3.4rem)] font-black uppercase italic leading-none tracking-tight text-foreground"
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.5, ease: easeOut }}
+        <h1
+          className="hero-rise font-display text-[clamp(2.75rem,12.5vw,3.4rem)] font-black uppercase italic leading-none tracking-tight text-foreground"
+          style={rise(16, 0.5, 0)}
         >
           <span className="whitespace-nowrap">
             {SITE.nameUpper}
             <sup className="ml-0.5 text-[0.35em] font-bold not-italic">{'\u2122'}</sup>
           </span>
-        </motion.h1>
-        <motion.p
-          className="mt-2 text-[0.65rem] font-semibold uppercase tracking-eyebrow text-foreground/75"
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.45, delay: play ? 0.08 : 0 }}
+        </h1>
+        <p
+          className="hero-rise mt-2 text-[0.65rem] font-semibold uppercase tracking-eyebrow text-foreground/75"
+          style={rise(10, 0.45, 0.08)}
         >
           {SITE.tagline}
-        </motion.p>
-        <motion.p
-          className="mt-2.5 font-display text-[1.65rem] font-black uppercase italic leading-none text-neon glow-text"
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.45, delay: play ? 0.14 : 0 }}
+        </p>
+        <p
+          className="hero-rise mt-2.5 font-display text-[1.65rem] font-black uppercase italic leading-none text-neon glow-text"
+          style={rise(10, 0.45, 0.14)}
         >
           {COPY.heroProduct}
-        </motion.p>
-        <motion.span
-          className="mt-3 block h-1.5 w-16 origin-left rounded-full bg-neon glow-neon"
-          initial={reduce ? false : { scaleX: 0 }}
-          animate={play ? { scaleX: 1 } : { scaleX: 0 }}
-          transition={{ duration: 0.5, delay: play ? 0.2 : 0, ease: easeOut }}
+        </p>
+        <span
+          className="hero-grow mt-3 block h-1.5 w-16 origin-left rounded-full bg-neon glow-neon"
+          style={rise(0, 0.5, 0.2)}
           aria-hidden
         />
-        <motion.p
-          className="mt-3 max-w-md text-sm leading-snug text-foreground/85"
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.45, delay: play ? 0.24 : 0 }}
-        >
+        <p className="hero-rise mt-3 max-w-md text-sm leading-snug text-foreground/85" style={rise(10, 0.45, 0.24)}>
           {COPY.heroBody}
-        </motion.p>
-        <motion.div
-          className="mt-5 [&>button]:min-h-12 [&>button]:w-full"
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-          transition={{ duration: 0.45, delay: play ? 0.3 : 0 }}
-        >
+        </p>
+        <div className="hero-rise mt-5 [&>button]:min-h-12 [&>button]:w-full" style={rise(12, 0.45, 0.3)}>
           <OrderButton withChevron size="lg" />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

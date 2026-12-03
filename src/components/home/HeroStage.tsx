@@ -1,10 +1,8 @@
 'use client';
 
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
 import { OrbitRing } from '@/components/home/OrbitRing';
-import { useLoaderReady } from '@/components/layout/LoaderProvider';
-import { easeOut } from '@/components/motion/variants';
 import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
 
@@ -21,17 +19,25 @@ const crumbs = [
   { top: '86%', left: '62%', size: 9, delay: '2.7s' },
 ] as const;
 
+const enter = { '--rise-y': '0px', '--rise-scale': '0.9', '--rise-dur': '0.9s', '--rise-delay': '0.2s' } as CSSProperties;
+
 export function HeroStage({ className }: { className?: string }) {
-  const reduce = useReducedMotion();
-  const ready = useLoaderReady();
-  const play = reduce || ready;
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      className={`relative mx-auto aspect-square w-full ${className ?? 'max-w-[16.5rem]'} md:max-w-none lg:max-w-none`}
-      initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-      animate={play ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.9, delay: play ? 0.2 : 0, ease: easeOut }}
+    <div
+      ref={ref}
+      className={`hero-rise ${inView ? '' : 'anim-paused '}relative mx-auto aspect-square w-full ${className ?? 'max-w-[16.5rem]'} md:max-w-none lg:max-w-none`}
+      style={enter}
     >
       <div className="animate-glow absolute left-1/2 top-1/2 size-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon/25 blur-3xl" aria-hidden />
       <OrbitRing layer="back" />
@@ -41,6 +47,7 @@ export function HeroStage({ className }: { className?: string }) {
           alt={COPY.heroImageAlt}
           fill
           priority
+          fetchPriority="high"
           sizes="(min-width: 1024px) 45vw, 90vw"
           className="object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.75)]"
         />
@@ -55,6 +62,6 @@ export function HeroStage({ className }: { className?: string }) {
         />
       ))}
       <div className="animate-glow absolute bottom-[9%] left-1/2 h-5 w-1/2 -translate-x-1/2 rounded-[50%] bg-neon/40 blur-xl" aria-hidden />
-    </motion.div>
+    </div>
   );
 }

@@ -178,11 +178,69 @@
   }
 }
 
+/* Looping animations wait here while the hero is off screen or the loader is still up. */
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Hero entrance. Plain CSS so the hero text and image appear without waiting for JavaScript.
+   Each element starts when the splash begins to fade (--loader-hold, set from LOADER_DURATION_MS in layout.tsx). */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-y, 0px)) scale(var(--rise-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@utility hero-rise {
+  animation: hero-rise var(--rise-dur, 0.5s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--loader-hold, 0ms) + var(--rise-delay, 0s));
+}
+
+@utility hero-grow {
+  animation: hero-grow var(--rise-dur, 0.5s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--loader-hold, 0ms) + var(--rise-delay, 0s));
+}
+
+@utility animate-loader-out {
+  animation: loader-out var(--loader-fade, 350ms) ease-out var(--loader-hold, 1500ms) forwards;
+}
+
 dialog::backdrop {
   background: color-mix(in srgb, var(--color-background) 82%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --loader-hold: 400ms !important;
+    --loader-fade: 150ms !important;
+  }
+
+  .hero-rise,
+  .hero-grow {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

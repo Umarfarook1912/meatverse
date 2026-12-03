@@ -1,4 +1,5 @@
 import { Navigation } from 'lucide-react';
+import { LazyMapFrame } from '@/components/contact/LazyMapFrame';
 import { COPY } from '@/constants/copy';
 import { CONTACT, MAP_EMBED_SRC } from '@/constants/site';
 import { cn } from '@/lib/utils/cn';
@@ -18,13 +19,10 @@ export function StoreMap({ className, mapClassName, showDirections = true }: Sto
       )}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-linear-to-r from-transparent via-neon to-transparent" aria-hidden />
-      <iframe
+      <LazyMapFrame
         title={COPY.mapTitle}
         src={MAP_EMBED_SRC}
-        className={cn('h-[280px] w-full border-0 grayscale-[25%] contrast-110 md:h-[450px] lg:h-[450px]', mapClassName)}
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
+        className={cn('h-[280px] w-full grayscale-[25%] contrast-110 md:h-[450px] lg:h-[450px]', mapClassName)}
       />
       {showDirections ? (
         <a

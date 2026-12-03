@@ -16,6 +16,7 @@ export function Hero() {
           alt=""
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="animate-zoom object-cover object-center md:object-[70%_center] lg:object-[70%_center]"
         />

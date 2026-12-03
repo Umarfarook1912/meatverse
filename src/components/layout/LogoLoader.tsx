@@ -15,9 +15,15 @@ export function LogoLoader() {
 
   useEffect(() => {
     const hold = reduce ? 400 : LOADER_DURATION_MS;
-    const timer = window.setTimeout(() => setVisible(false), hold);
+    // performance.now() counts from navigation start, so slow hydration on a phone does not add to the hold.
+    const remaining = Math.max(0, hold - performance.now());
+    const timer = window.setTimeout(() => setVisible(false), remaining);
     return () => window.clearTimeout(timer);
   }, [reduce]);
+
+  useEffect(() => {
+    if (!visible) complete();
+  }, [visible, complete]);
 
   useEffect(() => {
     if (!visible) return;
@@ -29,11 +35,11 @@ export function LogoLoader() {
   }, [visible]);
 
   return (
-    <AnimatePresence onExitComplete={complete}>
+    <AnimatePresence>
       {visible ? (
         <motion.div
           key="logo-loader"
-          className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-background"
+          className="animate-loader-out fixed inset-0 z-[110] flex flex-col items-center justify-center bg-background"
           role="status"
           aria-live="polite"
           aria-busy="true"

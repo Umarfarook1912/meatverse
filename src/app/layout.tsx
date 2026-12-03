@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { preconnect } from 'react-dom';
 import { Barlow_Condensed, Inter } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
@@ -7,7 +8,9 @@ import { LogoLoader } from '@/components/layout/LogoLoader';
 import { BulkOrderProvider } from '@/components/order/BulkOrderProvider';
 import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
+import { LOADER_DURATION_MS, LOADER_FADE_MS } from '@/constants/loader';
 import { SITE } from '@/constants/site';
+import { MEDIA_ORIGIN } from '@/lib/media/url';
 import './globals.css';
 
 const inter = Inter({
@@ -37,8 +40,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  if (MEDIA_ORIGIN) preconnect(MEDIA_ORIGIN);
+
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${display.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${display.variable}`}
+      style={{ '--loader-hold': `${LOADER_DURATION_MS}ms`, '--loader-fade': `${LOADER_FADE_MS}ms` } as React.CSSProperties}
+    >
       <body className="bg-background font-sans text-foreground antialiased">
         <a
           href="#main"

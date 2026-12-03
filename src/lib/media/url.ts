@@ -6,4 +6,13 @@
  */
 const MEDIA_BASE = (process.env.NEXT_PUBLIC_MEDIA_BASE_URL ?? '').replace(/\/+$/, '');
 
+/** Origin of the media CDN, or null when media is served locally. Used to open the connection early. */
+export const MEDIA_ORIGIN: string | null = (() => {
+  try {
+    return MEDIA_BASE ? new URL(MEDIA_BASE).origin : null;
+  } catch {
+    return null;
+  }
+})();
+
 export const mediaUrl = (path: `/${string}`): string => `${MEDIA_BASE}${path}`;
