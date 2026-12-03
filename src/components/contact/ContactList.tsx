@@ -1,4 +1,4 @@
-import { Clock, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { CONTACT_DETAILS } from '@/constants/copy';
 import { cn } from '@/lib/utils/cn';
 
@@ -8,6 +8,7 @@ const icons = {
   phone: Phone,
   whatsapp: MessageCircle,
   instagram: Instagram,
+  email: Mail,
 } as const;
 
 function isExternal(href: string): boolean {

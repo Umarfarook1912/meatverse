@@ -7,6 +7,13 @@ import { filterCategories } from '@/lib/menu/queries';
 import { cn } from '@/lib/utils/cn';
 import type { MenuFilterId } from '@/types/menu';
 
+/** Desktop columns follow the card count, capped at four per row. */
+function desktopColumns(count: number) {
+  if (count >= 4) return 'md:grid-cols-4';
+  if (count === 3) return 'md:grid-cols-3';
+  return undefined;
+}
+
 export function MenuExplorer() {
   const [filter, setFilter] = useState<MenuFilterId>('all');
   const categories = filterCategories(filter);
@@ -33,7 +40,7 @@ export function MenuExplorer() {
           );
         })}
       </div>
-      <div className={cn('mt-8 grid gap-3 md:gap-4', multi ? 'grid-cols-2' : 'grid-cols-1', 'md:grid-cols-2')}>
+      <div className={cn('mt-8 grid gap-3 md:gap-4', multi ? 'grid-cols-2' : 'grid-cols-1', 'md:grid-cols-2', desktopColumns(categories.length))}>
         {categories.map((category) => (
           <MenuCard key={category.slug} category={category} compact={multi} />
         ))}

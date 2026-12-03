@@ -45,8 +45,23 @@ export const COPY = {
   aboutTitle1: 'Taste',
   aboutTitle2: 'beyond earth',
   aboutQuote: 'Bringing Dindigul\u2019s Legendary Taste Beyond Earth',
-  aboutStory:
-    'Born in the heart of Dindigul, Meatverse\u2122 blends our town\u2019s world-famous flavors with a cosmic twist. From smoky Shawaya to fiery Fried Chicken and galactic Boba Blasts, every recipe is crafted with the pride of our land and the imagination of another universe. We don\u2019t just serve food \u2014 we serve stories, where taste defeats blandness. Step into Meatverse, and take Dindigul\u2019s legendary taste beyond Earth.',
+  aboutScroll: 'Scroll the story',
+  aboutStoryEyebrow: 'The Meatverse story',
+  aboutWelcome: 'Welcome to MEATVERSE',
+  aboutPassion: 'Passionate about good food and service\u{1F525}',
+  aboutIntro:
+    'At Meatverse\u2122, we bring the fire of Dindigul\u2019s Shawaya, the crunch of Fried Chicken, the thrill of cosmic Boba Blasts, and the sweetness of heavenly desserts \u2014 crafted with passion, served with pride.',
+  aboutChapter: 'Chapter',
+  aboutOriginBody:
+    'Born in the heart of Dindigul, Meatverse\u2122 blends our town\u2019s world-famous flavors with a cosmic twist.',
+  aboutRecipesBody:
+    'From smoky Shawaya to fiery Fried Chicken and galactic Boba Blasts, every recipe is crafted with the pride of our land and the imagination of another universe.',
+  aboutStoriesBody:
+    'We don\u2019t just serve food \u2014 we serve stories, where taste defeats blandness.',
+  aboutHighlightsTitle1: 'Our',
+  aboutHighlightsTitle2: 'highlights',
+  aboutClosing:
+    'Step into Meatverse, and take Dindigul\u2019s legendary taste beyond Earth.',
   aboutWhyEyebrow: 'Why choose us?',
   aboutWhyTitle: 'Why choose Meatverse',
   aboutWhyBody:
@@ -187,4 +202,5 @@ export const CONTACT_DETAILS: readonly ContactDetail[] = [
   { id: 'phone', label: 'Phone', value: CONTACT.phone, href: CONTACT.phoneHref },
   { id: 'whatsapp', label: 'WhatsApp', value: CONTACT.whatsapp, href: CONTACT.whatsappHref },
   { id: 'instagram', label: 'Instagram', value: CONTACT.instagram, href: CONTACT.instagramHref },
+  { id: 'email', label: 'Email', value: CONTACT.email, href: CONTACT.emailHref },
 ];

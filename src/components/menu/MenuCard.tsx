@@ -20,32 +20,32 @@ export function MenuCard({ category, compact = false }: MenuCardProps) {
             src={category.photo}
             alt={`${category.name}, Meatverse`}
             fill
-            sizes="(min-width: 768px) 45vw, 50vw"
+            sizes="(min-width: 768px) 25vw, 50vw"
             className="object-cover transition duration-700 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-linear-to-t from-surface via-transparent to-transparent" aria-hidden />
         </div>
-        <div className={cn(compact ? 'px-3 pt-2 md:px-5' : 'px-5 pt-2')}>
+        <div className={cn(compact ? 'px-3 pt-2 md:px-4' : 'px-5 pt-2')}>
           <h2
             className={cn(
               'font-display font-black uppercase italic leading-display',
-              compact ? 'text-lg md:text-3xl' : 'text-3xl',
+              compact ? 'text-lg md:text-xl xl:text-2xl' : 'text-3xl',
             )}
           >
             {category.name}
           </h2>
-          <p className={cn('mt-2 text-sm text-muted', compact && 'hidden md:block')}>{category.hook}</p>
+          <p className={cn('mt-2 text-sm text-muted', compact && 'hidden lg:block')}>{category.hook}</p>
           <p
             className={cn(
               'font-display font-bold text-lime',
-              compact ? 'mt-2 text-base md:mt-4 md:text-2xl' : 'mt-4 text-2xl',
+              compact ? 'mt-2 text-base md:mt-3 md:text-xl' : 'mt-4 text-2xl',
             )}
           >
             {COPY.fromPrice} {formatPrice(fromPrice(category))}
           </p>
         </div>
       </Link>
-      <div className={cn(compact ? 'hidden px-5 pb-3 md:block' : 'px-5 pb-3')}>
+      <div className={cn(compact ? 'hidden px-4 pb-3 md:block' : 'px-5 pb-3')}>
         <PosterLightbox src={category.menuImage} alt={boardAlt} label={COPY.viewBoard} />
       </div>
     </SurfaceCard>

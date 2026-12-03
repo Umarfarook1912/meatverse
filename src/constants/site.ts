@@ -22,6 +22,8 @@ export const CONTACT = {
   hours: 'Monday \u2013 Sunday, 5:00 PM \u2013 10:30 PM',
   instagram: '@meat_verse',
   instagramHref: 'https://www.instagram.com/meat_verse/',
+  email: 'meatversedgl@gmail.com',
+  emailHref: 'mailto:meatversedgl@gmail.com',
 } as const;
 
 export const MAP_EMBED_SRC =
