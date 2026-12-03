@@ -18,7 +18,6 @@ export function VisitUs() {
               className="text-[clamp(1.875rem,8vw,2.25rem)] leading-[0.94] sm:text-4xl md:text-5xl lg:text-6xl"
               lines={[{ text: COPY.visitTitle1, accent: false }, { text: COPY.visitTitle2, accent: true }]}
             />
-            <p className="mt-3 max-w-lg text-[0.9rem] leading-relaxed text-muted sm:mt-4 sm:text-sm md:text-base lg:text-base">{CONTACT.about}</p>
             <div className="mt-5 sm:mt-6 md:mt-8">
               <ContactList
                 omitIds={['whatsapp']}

@@ -24,37 +24,37 @@ export function ShawayaLine() {
             <DisplayTitle lines={[{ text: COPY.shawayaTitle1, accent: false }, { text: COPY.shawayaTitle2, accent: true }]} />
           </RevealItem>
         </RevealGroup>
-        <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-2">
+        <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-5">
           <RevealGroup>
-            <RevealItem>
+            <RevealItem className="h-full">
               <ClipTile
                 clip={ASSETS.clips.shawaya}
                 label={COPY.shawayaLabel}
                 alt={`${COPY.shawayaLabel}, Meatverse`}
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="aspect-[16/10] h-full w-full md:aspect-[4/3]"
+                className="aspect-[16/10] h-full w-full md:aspect-auto md:min-h-80"
               />
             </RevealItem>
           </RevealGroup>
-          <RevealGroup className="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-5">
+          <RevealGroup className="grid gap-4 md:gap-5">
             {cards.map((card) => (
-              <RevealItem key={card.slug}>
+              <RevealItem key={card.slug} className="h-full">
                 <Link
                   href={categoryPath(card.slug)}
-                  className="group grid h-full overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-neon/60 hover:glow-neon md:grid-cols-[2fr_3fr]"
+                  className="group grid h-full grid-cols-[2fr_3fr] overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-neon/60 hover:glow-neon"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto">
+                  <div className="relative min-h-36 overflow-hidden">
                     <Image
                       src={card.photo}
                       alt={`${card.name}, Meatverse`}
                       fill
-                      sizes="(min-width: 768px) 20vw, 50vw"
+                      sizes="(min-width: 768px) 20vw, 40vw"
                       className="object-cover transition duration-700 group-hover:scale-110"
                     />
                   </div>
                   <div className="flex flex-col justify-center p-3 md:p-6">
-                    <h3 className="font-display text-base font-black uppercase italic leading-display md:text-3xl">{card.name}</h3>
-                    <p className="mt-2 hidden text-sm leading-relaxed text-muted md:mt-3 md:block md:text-base lg:text-base">{card.body}</p>
+                    <h3 className="font-display text-xl font-black uppercase italic leading-display md:text-3xl">{card.name}</h3>
+                    <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-muted md:mt-3 md:line-clamp-none md:text-base">{card.body}</p>
                     <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-button text-neon md:mt-4 md:text-sm">
                       {COPY.viewMenu}
                       <ChevronRight className="size-3.5 transition group-hover:translate-x-1 md:size-4" aria-hidden />

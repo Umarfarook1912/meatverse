@@ -1,4 +1,4 @@
-import { EVENT_TYPES, FULFILMENT_OPTIONS } from '@/constants/order';
+import { EVENT_TYPES, FULFILMENT_LABEL } from '@/constants/order';
 import { formatPrice } from '@/lib/menu/format-price';
 import { formatEventDate } from '@/lib/order/date';
 import { findOrderableItem } from '@/lib/order/items';
@@ -20,19 +20,14 @@ function buildWhatsAppMessage(input: EnquiryInput): string {
   ];
   if (input.eventType) lines.push(`Event type: ${labelOf(EVENT_TYPES, input.eventType)}`);
   if (input.guests.trim()) lines.push(`Guests: ${input.guests.trim()}`);
-  if (input.fulfilment) lines.push(`Fulfilment: ${labelOf(FULFILMENT_OPTIONS, input.fulfilment)}`);
-  if (input.fulfilment === 'delivery' && input.address.trim()) {
-    lines.push(`Address / area: ${input.address.trim()}`);
-  }
+  lines.push(`Fulfilment: ${FULFILMENT_LABEL}`);
   lines.push('', 'Items:');
   let total = 0;
   for (const row of input.items) {
     const item = findOrderableItem(row.itemId);
-    const qty = Number(row.qty);
-    if (!item || !Number.isFinite(qty) || qty < 1) continue;
-    const lineTotal = item.priceInr * qty;
-    total += lineTotal;
-    lines.push(`• ${item.category} — ${item.name} × ${qty} (${formatPrice(item.priceInr)} each)`);
+    if (!item || row.qty < 1) continue;
+    total += item.priceInr * row.qty;
+    lines.push(`• ${item.category} — ${item.name} × ${row.qty} (${formatPrice(item.priceInr)} each)`);
   }
   if (total > 0) {
     lines.push('', `Estimated menu total: ${formatPrice(total)}`);

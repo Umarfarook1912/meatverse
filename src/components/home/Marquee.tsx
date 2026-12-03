@@ -1,12 +1,22 @@
 'use client';
 
 import { useRef } from 'react';
-import { Flame } from 'lucide-react';
+import { Drumstick, Flame, Sandwich, ShieldCheck, Utensils, Zap, type LucideIcon } from 'lucide-react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useLoaderReady } from '@/components/layout/LoaderProvider';
 import { easeOut } from '@/components/motion/variants';
 import { COPY, MARQUEE_ITEMS } from '@/constants/copy';
 import { cn } from '@/lib/utils/cn';
+import type { MarqueeItemId } from '@/types/site';
+
+const ICONS: Record<MarqueeItemId, LucideIcon> = {
+  halal: ShieldCheck,
+  zinger: Sandwich,
+  'no-bun': Utensils,
+  shawaya: Flame,
+  wings: Drumstick,
+  fresh: Zap,
+};
 
 export function Marquee() {
   const reduce = useReducedMotion();
@@ -26,16 +36,19 @@ export function Marquee() {
       transition={{ duration: 0.65, ease: easeOut }}
     >
       <ul className={cn('flex w-max items-center', play && 'animate-marquee')}>
-        {loop.map((item, index) => (
-          <li
-            key={`${item}-${index}`}
-            aria-hidden={index >= MARQUEE_ITEMS.length ? true : undefined}
-            className="flex items-center gap-6 pr-6 font-display text-xl font-black uppercase italic tracking-wide sm:text-2xl"
-          >
-            {item}
-            <Flame className="size-5 text-neon" aria-hidden />
-          </li>
-        ))}
+        {loop.map((item, index) => {
+          const Icon = ICONS[item.id];
+          return (
+            <li
+              key={`${item.id}-${index}`}
+              aria-hidden={index >= MARQUEE_ITEMS.length ? true : undefined}
+              className="flex items-center gap-3 pr-10 font-display text-xl font-black uppercase italic tracking-wide sm:text-2xl"
+            >
+              <Icon className="size-5 text-neon" aria-hidden />
+              {item.label}
+            </li>
+          );
+        })}
       </ul>
     </motion.section>
   );

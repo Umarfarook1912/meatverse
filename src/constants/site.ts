@@ -3,7 +3,6 @@ export const SITE = {
   nameUpper: 'MEATVERSE',
   tagline: 'Taste Beyond Earth',
   halal: '100% Halal',
-  place: 'First Shawaya in Dindigul',
 } as const;
 
 export const CURRENCY = {

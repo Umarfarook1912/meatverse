@@ -1,5 +1,5 @@
 import { CONTACT } from '@/constants/site';
-import type { ContactDetail } from '@/types/site';
+import type { ContactDetail, MarqueeItem } from '@/types/site';
 import type { MenuBadge, MenuFilter } from '@/types/menu';
 
 export const COPY = {
@@ -28,7 +28,7 @@ export const COPY = {
     'Slow roasted over a low flame with Arabian spices, served with fresh kuboos.',
   infusedBody:
     'Slow roasted, then infused with signature sauce so the flavour sits inside the meat.',
-  closingEyebrow: 'Taste beyond earth',
+  closingEyebrow: 'Ready when you are',
   closingTitle1: 'Hot. Crispy.',
   closingTitle2: 'Unstoppable.',
   halal: '100% Halal',
@@ -44,13 +44,14 @@ export const COPY = {
   aboutEyebrow: 'About',
   aboutTitle1: 'Taste',
   aboutTitle2: 'beyond earth',
-  aboutTaglineBody:
-    'Crispy chicken, bold flavour, served hot. The Meatverse mark carries one line: Taste Beyond Earth.',
-  aboutHalalBody: '100% halal chicken. You can trust it.',
-  aboutShawayaBody:
-    'Slow roasted over a low flame with Arabian spices, juicy inside and crispy outside, served with fresh kuboos. The first Shawaya in Dindigul.',
-  aboutInfusedBody:
-    'Infused Shawaya is slow roasted, then our signature sauce is injected into the meat so the flavour sits inside every bite.',
+  aboutQuote: 'Bringing Dindigul\u2019s Legendary Taste Beyond Earth',
+  aboutStory:
+    'Born in the heart of Dindigul, Meatverse\u2122 blends our town\u2019s world-famous flavors with a cosmic twist. From smoky Shawaya to fiery Fried Chicken and galactic Boba Blasts, every recipe is crafted with the pride of our land and the imagination of another universe. We don\u2019t just serve food \u2014 we serve stories, where taste defeats blandness. Step into Meatverse, and take Dindigul\u2019s legendary taste beyond Earth.',
+  aboutWhyEyebrow: 'Why choose us?',
+  aboutWhyTitle: 'Why choose Meatverse',
+  aboutWhyBody:
+    'Because we don\u2019t just serve food \u2014 we serve stories. At Meatverse\u2122, every bite carries the fire of Dindigul\u2019s Classic Shawaya, the richness of Infused Cheese Shawaya, the crunch of crispy Fried Chicken, the thrill of cosmic Boba Blasts, and the sweetness of heavenly desserts. Crafted with quality, passion, and imagination \u2014 Meatverse is where legendary taste meets a world beyond Earth.',
+  aboutHighlightsLabel: 'Highlights',
   franchiseEyebrow: 'Coming soon',
   franchiseTitle1: 'Franchise',
   franchiseTitle2: 'arriving soon',
@@ -78,7 +79,6 @@ export const COPY = {
   callNow: 'Call now',
   whatsappOrder: 'WhatsApp',
   getDirections: 'Directions',
-  openToday: 'Open every evening',
   contactName: 'Name',
   contactPhone: 'Phone',
   contactType: 'Enquiry type',
@@ -113,7 +113,6 @@ export const COPY = {
   socialNav: 'Social',
   footerMenu: 'The menu',
   footerQuickLinks: 'Quick links',
-  footerContact: 'Visit',
   footerCtaEyebrow: 'Events and bulk orders',
   footerCtaTitle: 'Feeding a crowd?',
   footerCtaBody: 'Birthdays, weddings, office spreads — tell us the date and we will pack the crunch.',
@@ -128,13 +127,18 @@ export const COPY = {
   bulkType: 'Event type',
   bulkTypePlaceholder: 'Select an event type',
   bulkGuests: 'Number of guests',
-  bulkFulfilment: 'Delivery or pickup',
-  bulkAddress: 'Delivery address or area',
+  bulkPickupTitle: 'Pickup only',
+  bulkPickupBody: 'Collect your order from our Palani Road store. Delivery is not available for bulk orders.',
   bulkItems: 'Items and quantities',
-  bulkItemPlaceholder: 'Select a dish',
-  bulkQty: 'Qty',
-  bulkAddItem: 'Add another item',
-  bulkRemoveItem: 'Remove item',
+  bulkItemsHint: 'Pick a category, then tap Add on each dish.',
+  bulkCategories: 'Menu categories',
+  bulkAdd: 'Add',
+  bulkYourItems: 'Your items',
+  bulkNoItems: 'No dishes added yet.',
+  bulkQty: 'Quantity',
+  bulkDecrease: 'Decrease quantity',
+  bulkIncrease: 'Increase quantity',
+  bulkRemoveItem: 'Remove',
   bulkNotes: 'Notes',
   bulkEstimate: 'Estimated menu total',
   bulkSubmit: 'Send on WhatsApp',
@@ -145,10 +149,7 @@ export const COPY = {
   bulkErrPhone: 'Enter a valid 10-digit Indian mobile number.',
   bulkErrDate: 'Choose an event date that is today or later.',
   bulkErrGuests: 'Enter a guest count of 1 or more.',
-  bulkErrAddress: 'Enter a delivery address or area.',
-  bulkErrItem: 'Choose a dish from the menu.',
-  bulkErrQty: 'Enter a quantity of 1 or more.',
-  bulkErrItems: 'Add at least one item from the menu.',
+  bulkErrItems: 'Add at least one dish from the menu.',
 } as const;
 
 export const BADGE_LABEL: Record<MenuBadge, string> = {
@@ -160,13 +161,13 @@ export const BADGE_LABEL: Record<MenuBadge, string> = {
   'entry-pick': 'Entry pick',
 };
 
-export const MARQUEE_ITEMS: readonly string[] = [
-  COPY.halal,
-  'Zinger burgers',
-  'No-bun burgers',
-  'Shawaya',
-  'Crispy wings',
-  COPY.freshlyFried,
+export const MARQUEE_ITEMS: readonly MarqueeItem[] = [
+  { id: 'halal', label: COPY.halal },
+  { id: 'zinger', label: 'Zinger burgers' },
+  { id: 'no-bun', label: 'No-bun burgers' },
+  { id: 'shawaya', label: 'Shawaya' },
+  { id: 'wings', label: 'Crispy wings' },
+  { id: 'fresh', label: COPY.freshlyFried },
 ];
 
 export const MENU_FILTERS: readonly MenuFilter[] = [

@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   },
   description: SITE.tagline,
   icons: {
-    icon: [{ url: ASSETS.brand.mark, type: 'image/webp' }],
-    apple: ASSETS.brand.mark,
+    icon: [{ url: ASSETS.brand.icon, type: 'image/png', sizes: '256x256' }],
+    apple: ASSETS.brand.icon,
   },
 };
 

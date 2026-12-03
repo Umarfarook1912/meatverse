@@ -1,8 +1,8 @@
 export const ASSETS = {
   brand: {
-    wordmark: '/brand/logo-wordmark.jpeg',
-    badge: '/brand/logo-badge.jpeg',
     mark: '/brand/logo-mark.webp',
+    /** Transparent alien-and-ring mark for the browser tab and home screen icon. */
+    icon: '/brand/favicon.png',
     markSpin: '/brand/logo-mark-spin.webp',
   },
   menu: {

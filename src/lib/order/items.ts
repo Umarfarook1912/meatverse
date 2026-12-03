@@ -7,7 +7,7 @@ export type OrderableItem = {
   category: string;
 };
 
-export function getOrderableItems(): readonly OrderableItem[] {
+function getOrderableItems(): readonly OrderableItem[] {
   return MENU.flatMap((category) =>
     category.items.map((item) => ({
       id: item.id,
@@ -16,6 +16,23 @@ export function getOrderableItems(): readonly OrderableItem[] {
       category: category.name,
     })),
   );
+}
+
+export type OrderableGroup = {
+  category: string;
+  items: readonly OrderableItem[];
+};
+
+export function getOrderableGroups(): readonly OrderableGroup[] {
+  return MENU.map((category) => ({
+    category: category.name,
+    items: category.items.map((item) => ({
+      id: item.id,
+      name: item.name,
+      priceInr: item.priceInr,
+      category: category.name,
+    })),
+  }));
 }
 
 export function findOrderableItem(id: string): OrderableItem | undefined {

@@ -12,12 +12,6 @@ export type BackLinkProps = {
   className?: string;
 };
 
-export type RevealProps = {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-};
-
 export type RevealGroupProps = {
   children: ReactNode;
   className?: string;
@@ -36,7 +30,7 @@ export type OrderButtonProps = {
   onBeforeOpen?: () => void;
 };
 
-export type Clip = {
+type Clip = {
   video: string;
   poster: string;
 };

@@ -1,7 +1,8 @@
+import { Phone } from 'lucide-react';
 import { COPY } from '@/constants/copy';
-import { SOCIAL_LINKS, type SocialId } from '@/constants/social';
+import { CALL_LINK, SOCIAL_LINKS, type SocialId } from '@/constants/social';
 import { cn } from '@/lib/utils/cn';
-import type { SVGProps } from 'react';
+import type { ComponentType, SVGProps } from 'react';
 
 function InstagramIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -30,28 +31,31 @@ function MapsIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-const ICONS: Record<SocialId, typeof InstagramIcon> = {
+const ICONS: Record<SocialId, ComponentType<{ className?: string }>> = {
   instagram: InstagramIcon,
   whatsapp: WhatsAppIcon,
   maps: MapsIcon,
+  call: Phone,
 };
 
 type SocialLinksProps = {
   className?: string;
   size?: 'md' | 'sm';
+  withCall?: boolean;
 };
 
-export function SocialLinks({ className, size = 'md' }: SocialLinksProps) {
+export function SocialLinks({ className, size = 'md', withCall = false }: SocialLinksProps) {
+  const links = withCall ? [CALL_LINK, ...SOCIAL_LINKS] : SOCIAL_LINKS;
+
   return (
     <ul className={cn('flex items-center gap-2', className)} aria-label={COPY.socialNav}>
-      {SOCIAL_LINKS.map((link) => {
+      {links.map((link) => {
         const Icon = ICONS[link.id];
         return (
           <li key={link.id}>
             <a
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(link.id === 'call' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
               aria-label={link.label}
               className={cn(
                 'inline-flex items-center justify-center rounded-full border border-line text-foreground transition duration-300 hover:border-neon hover:text-neon hover:glow-neon',

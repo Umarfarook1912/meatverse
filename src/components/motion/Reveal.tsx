@@ -3,9 +3,9 @@
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useLoaderReady } from '@/components/layout/LoaderProvider';
-import { reveal, revealGroup, revealItem } from '@/components/motion/variants';
+import { revealGroup, revealItem } from '@/components/motion/variants';
 import { cn } from '@/lib/utils/cn';
-import type { RevealGroupProps, RevealProps } from '@/types/components';
+import type { RevealGroupProps } from '@/types/components';
 
 function useScrollPlay() {
   const reduce = useReducedMotion();
@@ -14,27 +14,6 @@ function useScrollPlay() {
   const inView = useInView(ref, { once: true, amount: 0.2 });
   const play = Boolean(reduce || (ready && inView));
   return { reduce, ref, play };
-}
-
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const { reduce, ref, play } = useScrollPlay();
-
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      ref={ref}
-      className={cn(className)}
-      variants={reveal}
-      initial="hidden"
-      animate={play ? 'show' : 'hidden'}
-      transition={{ delay }}
-    >
-      {children}
-    </motion.div>
-  );
 }
 
 export function RevealGroup({ children, className }: RevealGroupProps) {

@@ -1,9 +1,6 @@
-import type { FulfilmentId } from '@/constants/order';
-
 export type EnquiryItemInput = {
-  key: string;
   itemId: string;
-  qty: string;
+  qty: number;
 };
 
 export type EnquiryInput = {
@@ -12,15 +9,8 @@ export type EnquiryInput = {
   eventDate: string;
   eventType: string;
   guests: string;
-  fulfilment: FulfilmentId | '';
-  address: string;
   items: EnquiryItemInput[];
   notes: string;
-};
-
-export type EnquiryItemErrors = {
-  item?: string;
-  qty?: string;
 };
 
 export type EnquiryErrors = {
@@ -28,7 +18,5 @@ export type EnquiryErrors = {
   phone?: string;
   date?: string;
   guests?: string;
-  address?: string;
   itemsMissing?: string;
-  items: EnquiryItemErrors[];
 };

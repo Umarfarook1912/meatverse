@@ -6,11 +6,9 @@ export const EVENT_TYPES = [
   { id: 'other', label: 'Other' },
 ] as const;
 
-export type EventTypeId = (typeof EVENT_TYPES)[number]['id'];
+export const ORDER_LIMITS = {
+  maxQty: 99,
+} as const;
 
-export const FULFILMENT_OPTIONS = [
-  { id: 'pickup', label: 'Pickup' },
-  { id: 'delivery', label: 'Delivery' },
-] as const;
-
-export type FulfilmentId = (typeof FULFILMENT_OPTIONS)[number]['id'];
+/** Bulk orders are collected from the store. Delivery is not offered. */
+export const FULFILMENT_LABEL = 'Pickup';
