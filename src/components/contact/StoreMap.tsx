@@ -5,9 +5,11 @@ import { cn } from '@/lib/utils/cn';
 
 type StoreMapProps = {
   className?: string;
+  mapClassName?: string;
+  showDirections?: boolean;
 };
 
-export function StoreMap({ className }: StoreMapProps) {
+export function StoreMap({ className, mapClassName, showDirections = true }: StoreMapProps) {
   return (
     <div
       className={cn(
@@ -19,20 +21,22 @@ export function StoreMap({ className }: StoreMapProps) {
       <iframe
         title={COPY.mapTitle}
         src={MAP_EMBED_SRC}
-        className="h-[280px] w-full border-0 grayscale-[25%] contrast-110 md:h-[450px] lg:h-[450px]"
+        className={cn('h-[280px] w-full border-0 grayscale-[25%] contrast-110 md:h-[450px] lg:h-[450px]', mapClassName)}
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
       />
-      <a
-        href={CONTACT.addressHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute bottom-4 right-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-neon/70 bg-background/85 px-4 text-xs font-bold uppercase tracking-button backdrop-blur-sm transition hover:bg-neon-deep"
-      >
-        <Navigation className="size-4" aria-hidden />
-        {COPY.getDirections}
-      </a>
+      {showDirections ? (
+        <a
+          href={CONTACT.addressHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-4 right-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-neon/70 bg-background/85 px-4 text-xs font-bold uppercase tracking-button backdrop-blur-sm transition hover:bg-neon-deep"
+        >
+          <Navigation className="size-4" aria-hidden />
+          {COPY.getDirections}
+        </a>
+      ) : null}
     </div>
   );
 }

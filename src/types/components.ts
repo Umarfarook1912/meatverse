@@ -29,6 +29,7 @@ export type DisplayTitleProps = {
 };
 
 export type OrderButtonProps = {
+  className?: string;
   withChevron?: boolean;
   variant?: 'solid' | 'outline';
   size?: 'md' | 'lg';

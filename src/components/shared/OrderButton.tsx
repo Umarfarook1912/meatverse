@@ -6,7 +6,7 @@ import { ORDER_LABEL } from '@/constants/nav';
 import { cn } from '@/lib/utils/cn';
 import type { OrderButtonProps } from '@/types/components';
 
-export function OrderButton({ withChevron = false, variant = 'solid', size = 'md', onBeforeOpen }: OrderButtonProps) {
+export function OrderButton({ withChevron = false, variant = 'solid', size = 'md', onBeforeOpen, className }: OrderButtonProps) {
   const { open } = useBulkOrder();
 
   return (
@@ -23,6 +23,7 @@ export function OrderButton({ withChevron = false, variant = 'solid', size = 'md
         variant === 'solid'
           ? 'bg-neon-deep glow-neon hover:-translate-y-0.5 hover:bg-neon'
           : 'neon-outline bg-background/60 hover:bg-neon-deep',
+        className,
       )}
     >
       {ORDER_LABEL}

@@ -1,15 +1,16 @@
+import { useId } from 'react';
+
 type OrbitRingProps = {
   layer: 'back' | 'front';
 };
 
-const ids = {
-  back: { clip: 'orbit-clip-back', glow: 'orbit-glow-back' },
-  front: { clip: 'orbit-clip-front', glow: 'orbit-glow-front' },
-} as const;
-
 /** Tilted neon ellipse. The back half sits behind the burger and the front half crosses over it. */
 export function OrbitRing({ layer }: OrbitRingProps) {
-  const id = ids[layer];
+  const instanceId = useId().replace(/:/g, '');
+  const id = {
+    clip: `orbit-clip-${instanceId}-${layer}`,
+    glow: `orbit-glow-${instanceId}-${layer}`,
+  };
   const clipY = layer === 'back' ? 0 : 200;
 
   return (

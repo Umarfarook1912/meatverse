@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
+import { HeroStage } from '@/components/home/HeroStage';
 import { useLoaderReady } from '@/components/layout/LoaderProvider';
 import { easeOut } from '@/components/motion/variants';
 import { OrderButton } from '@/components/shared/OrderButton';
@@ -30,27 +31,9 @@ export function MobileHero() {
         <div className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-background via-background/80 to-transparent" />
       </div>
 
-      <motion.div
-        className="relative flex min-h-0 flex-1 items-center justify-center px-2 pt-3"
-        initial={reduce ? false : { opacity: 0, scale: 0.94 }}
-        animate={play ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
-        transition={{ duration: 0.7, delay: play ? 0.05 : 0, ease: easeOut }}
-      >
-        <div className="relative aspect-square w-full max-w-[22.5rem]">
-          <div
-            className="animate-glow absolute left-1/2 top-[48%] size-[68%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon/30 blur-3xl"
-            aria-hidden
-          />
-          <Image
-            src={ASSETS.hero.burger}
-            alt={COPY.heroImageAlt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-contain drop-shadow-[0_24px_32px_rgba(0,0,0,0.75)]"
-          />
-        </div>
-      </motion.div>
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 pt-3">
+        <HeroStage className="max-w-[22.5rem]" />
+      </div>
 
       <div className="relative z-10 shrink-0 px-4 pb-6 pt-1">
         <motion.h1

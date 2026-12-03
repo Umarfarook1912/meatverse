@@ -23,7 +23,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-background/85 backdrop-blur-md">
-        <PageWidth className="flex h-18 items-center justify-between gap-3">
+        <PageWidth className="flex h-18 items-center justify-between gap-2 sm:gap-3">
           <Logo />
           <nav className="ml-auto hidden md:block" aria-label={COPY.primaryNav}>
             <ul className="flex items-center gap-2 lg:gap-5 xl:gap-8">
@@ -54,12 +54,12 @@ export function Header() {
               })}
             </ul>
           </nav>
-          <div className="flex items-center gap-2 sm:gap-4 md:ml-2 lg:ml-2">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4 md:ml-2 lg:ml-2">
             <span className="hidden h-6 w-px bg-line md:block" aria-hidden />
-            <OrderButton variant="outline" />
+            <OrderButton variant="outline" className="min-h-10 px-2.5 text-[0.625rem] sm:min-h-11 sm:px-5 sm:text-sm" />
             <button
               type="button"
-              className="inline-flex size-11 items-center justify-center md:hidden"
+              className="inline-flex size-10 shrink-0 items-center justify-center sm:size-11 md:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               onClick={() => setOpenPath(pathname)}

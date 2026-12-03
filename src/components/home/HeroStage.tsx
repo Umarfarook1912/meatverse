@@ -21,14 +21,14 @@ const crumbs = [
   { top: '86%', left: '62%', size: 9, delay: '2.7s' },
 ] as const;
 
-export function HeroStage() {
+export function HeroStage({ className }: { className?: string }) {
   const reduce = useReducedMotion();
   const ready = useLoaderReady();
   const play = reduce || ready;
 
   return (
     <motion.div
-      className="relative mx-auto aspect-square w-full max-w-[16.5rem] md:max-w-none lg:max-w-none"
+      className={`relative mx-auto aspect-square w-full ${className ?? 'max-w-[16.5rem]'} md:max-w-none lg:max-w-none`}
       initial={reduce ? false : { opacity: 0, scale: 0.9 }}
       animate={play ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.9, delay: play ? 0.2 : 0, ease: easeOut }}
