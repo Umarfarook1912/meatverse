@@ -130,7 +130,7 @@ flowchart TD
   franchise[Franchise]
   contact[Contact]
   data[Static_data_menu.ts]
-  posters[public_menu_and_dish_jpegs]
+  media[ImageKit_content_media]
   later[Later_Supabase]
 
   visitor --> layout
@@ -145,7 +145,9 @@ flowchart TD
   data --> menu
   data --> category
   data --> combos
-  posters --> category
+  media --> category
+  media --> home
+  media --> about
   later -.-> data
 ```
 
@@ -347,36 +349,28 @@ Hook: Slow roasted. Spice infused. Juicy inside.
 
 ## 8. Assets
 
-Phase 1 copies the JPEGs into the app `public/` tree when the app is created. Filenames in constants, never scattered as string literals in components.
+Filenames live in `src/constants/assets.ts` and `src/constants/about.ts`, never as string literals in components. Content media (menu boards, dish photos, generated photos, hero stills, clip videos and posters, About-story panels) is served from ImageKit via `mediaUrl()` and `NEXT_PUBLIC_MEDIA_BASE_URL`. `public/brand/` (favicon, logo mark, loader) stays in the repo and is served locally.
 
 ```
-public/
-  brand/logo-wordmark.jpeg    ← logo1.jpeg
-  brand/logo-badge.jpeg       ← logo.jpeg
-  menu/wing-storm.jpeg        ← menu1.jpeg
-  menu/pop-blast.jpeg         ← menu2.jpeg
-  menu/comet-lollipop.jpeg    ← menu3.jpeg
-  menu/zinger.jpeg            ← menu4.jpeg
-  menu/fried-chicken.jpeg     ← menu5.jpeg
-  menu/tendernauts.jpeg       ← menu6.jpeg
-  menu/nashville.jpeg         ← menu7.jpeg
-  menu/infused-shawaya.jpeg   ← menu8.jpeg
-  menu/shawaya.jpeg           ← menu9.jpeg
-  dishes/fried-chicken.jpeg   ← dish1.jpeg
-  dishes/tendernauts.jpeg     ← dish2.jpeg
-  dishes/wing-storm.jpeg      ← dish3.jpeg
-  dishes/pop-blast.jpeg       ← dish4.jpeg
-  dishes/comet-lollipop.jpeg  ← dish5.jpeg
-  dishes/zinger.jpeg          ← dish6.jpeg
-  dishes/nashville.jpeg       ← dish7.jpeg
-  dishes/shawaya.jpeg         ← dish8.jpeg
-  dishes/infused-shawaya.jpeg ← dish9.jpeg
-  ref/ref1.jpeg               ← layout reference, not shown on the site
+public/brand/
+  favicon.png
+  logo-mark.webp
+  logo-mark-spin.webp          ← loader only
+
+ImageKit (same paths, under the URL endpoint):
+  menu-boards/<slug>.webp      ← original client menu posters (menu1–9.jpeg)
+  dishes/<slug>.webp           ← original client dish posters (dish1–9.jpeg)
+  generated/menu/<slug>.webp   ← category card photos
+  generated/hero-burger.webp
+  generated/hero-scene.webp
+  generated/clips/<slug>.mp4   ← and matching .webp posters
+  about-story/panel-*.webp
+  about-story/alien.webp
 ```
 
-Originals stay in `D:\meatverse\` as the client drop. The app reads only `public/`.
+Re-upload or replace content media in the ImageKit library (or restore a local copy under `public/` and run `scripts/upload-media-imagekit.cjs`). Do not put `IMAGEKIT_PRIVATE_KEY` in `.env`.
 
-Hero crop: the stacked Zinger on the right of `menu4.jpeg`, or the assembled burger on `dish6.jpeg`. Prefer the assembled burger if the crop can sit cleanly on black. Document the chosen file in `src/constants/assets.ts` when the app is built.
+Hero stills are `generated/hero-scene.webp` and `generated/hero-burger.webp`, documented in `src/constants/assets.ts`.
 
 Every content image has alt text: dish name plus “Meatverse”, for example `Solo Zinger burger, Meatverse`.
 

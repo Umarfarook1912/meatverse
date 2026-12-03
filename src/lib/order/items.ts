@@ -1,6 +1,6 @@
 import { MENU } from '@/data/menu';
 
-export type OrderableItem = {
+type OrderableItem = {
   id: string;
   name: string;
   priceInr: number;

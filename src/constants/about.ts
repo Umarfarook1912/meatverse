@@ -1,3 +1,5 @@
+import { mediaUrl } from '@/lib/media/url';
+
 export const ABOUT_HIGHLIGHTS = [
   {
     id: 'shawaya',
@@ -29,7 +31,7 @@ export const ABOUT_HIGHLIGHTS = [
 export type AboutHighlightId = (typeof ABOUT_HIGHLIGHTS)[number]['id'];
 
 export const ABOUT_STORY_ASSETS = {
-  alien: '/about-story/alien.webp',
+  alien: mediaUrl('/about-story/alien.webp'),
 } as const;
 
 /** Story beats for the About page. Narration and bubbles are story lines only, never business claims. */
@@ -38,7 +40,7 @@ export const ABOUT_STORY = [
     id: 'hungry',
     number: '01',
     title: 'Empty stomach',
-    panel: '/about-story/panel-1-hungry.webp',
+    panel: mediaUrl('/about-story/panel-1-hungry.webp'),
     alt: 'Anime panel: the green Meatverse alien sits hungry in its spaceship, holding its empty stomach',
     bubble: 'So hungry\u2026',
     bubbleKind: 'thought',
@@ -48,7 +50,7 @@ export const ABOUT_STORY = [
     id: 'smell',
     number: '02',
     title: 'A smell from Earth',
-    panel: '/about-story/panel-2-smell.webp',
+    panel: mediaUrl('/about-story/panel-2-smell.webp'),
     alt: 'Anime panel: a red, smoky aroma rises from a temple town on Earth and reaches the alien in its saucer',
     bubble: 'Sniff sniff\u2026 what is that smell?!',
     bubbleKind: 'speech',
@@ -58,7 +60,7 @@ export const ABOUT_STORY = [
     id: 'landing',
     number: '03',
     title: 'Landing at Meatverse',
-    panel: '/about-story/panel-3-landing.webp',
+    panel: mediaUrl('/about-story/panel-3-landing.webp'),
     alt: 'Anime panel: the alien steps out of its saucer in front of the glowing red neon Meatverse restaurant at night',
     bubble: 'Meatverse\u2026!',
     bubbleKind: 'speech',
@@ -68,7 +70,7 @@ export const ABOUT_STORY = [
     id: 'bite',
     number: '04',
     title: 'The first hot bite',
-    panel: '/about-story/panel-4-bite.webp',
+    panel: mediaUrl('/about-story/panel-4-bite.webp'),
     alt: 'Anime panel: the alien takes a huge first bite of hot roasted Shawaya with kuboos, steam and sparks flying',
     bubble: 'HOT! HOT! \u2026SO GOOD!',
     bubbleKind: 'shout',
@@ -78,7 +80,7 @@ export const ABOUT_STORY = [
     id: 'joy',
     number: '05',
     title: 'Pure joy',
-    panel: '/about-story/panel-5-feast.webp',
+    panel: mediaUrl('/about-story/panel-5-feast.webp'),
     alt: 'Anime panel: the overjoyed alien with fried chicken, wings, a burger, Shawaya, boba and dessert',
     bubble: 'One more bite\u2026 okay, one more!',
     bubbleKind: 'speech',
@@ -88,7 +90,7 @@ export const ABOUT_STORY = [
     id: 'beyond',
     number: '06',
     title: 'Beyond Earth',
-    panel: '/about-story/panel-6-beyond.webp',
+    panel: mediaUrl('/about-story/panel-6-beyond.webp'),
     alt: 'Anime panel: the happy alien waves from its saucer as it flies back into space above Earth',
     bubble: 'I\u2019ll be back for more!',
     bubbleKind: 'speech',
@@ -97,5 +99,4 @@ export const ABOUT_STORY = [
 ] as const;
 
 export type AboutStoryBeat = (typeof ABOUT_STORY)[number];
-export type AboutStoryId = AboutStoryBeat['id'];
 export type BubbleKind = AboutStoryBeat['bubbleKind'];

@@ -1,0 +1,9 @@
+/**
+ * Optional CDN origin for content media (menu boards, dish photos, hero images, About panels, clip videos and posters).
+ * Set NEXT_PUBLIC_MEDIA_BASE_URL at build time, for example https://ik.imagekit.io/<id>, to serve them from ImageKit.
+ * Empty or unset keeps the local /public path. Next inlines the value into the static export, so rebuild after changing it.
+ * The favicon, logo mark and loader assets always stay local.
+ */
+const MEDIA_BASE = (process.env.NEXT_PUBLIC_MEDIA_BASE_URL ?? '').replace(/\/+$/, '');
+
+export const mediaUrl = (path: `/${string}`): string => `${MEDIA_BASE}${path}`;

@@ -50,7 +50,7 @@ export const COPY = {
   aboutWelcome: 'Welcome to MEATVERSE',
   aboutPassion: 'Passionate about good food and service\u{1F525}',
   aboutIntro:
-    'At Meatverse\u2122, we bring the fire of Dindigul\u2019s Shawaya, the crunch of Fried Chicken, the thrill of cosmic Boba Blasts, and the sweetness of heavenly desserts \u2014 crafted with passion, served with pride.',
+    'At Meatverse, we bring the fire of Dindigul\u2019s Shawaya, the crunch of Fried Chicken, the thrill of cosmic Boba Blasts, and the sweetness of heavenly desserts \u2014 crafted with passion, served with pride.',
   aboutChapter: 'Chapter',
   aboutOriginBody:
     'Born in the heart of Dindigul, Meatverse\u2122 blends our town\u2019s world-famous flavors with a cosmic twist.',
