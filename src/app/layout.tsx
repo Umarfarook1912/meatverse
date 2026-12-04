@@ -6,7 +6,7 @@ import { Header } from '@/components/layout/Header';
 import { LoaderProvider } from '@/components/layout/LoaderProvider';
 import { LogoLoader } from '@/components/layout/LogoLoader';
 import { BulkOrderProvider } from '@/components/order/BulkOrderProvider';
-import { GtmNoScript, GtmScript } from '@/components/seo/GoogleTagManager';
+import { GoogleAnalytics } from '@/components/seo/GoogleAnalytics';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
@@ -78,8 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       style={{ '--loader-hold': `${LOADER_DURATION_MS}ms`, '--loader-fade': `${LOADER_FADE_MS}ms` } as React.CSSProperties}
     >
       <body className="bg-background font-sans text-foreground antialiased">
-        <GtmNoScript />
-        <GtmScript />
+        <GoogleAnalytics />
         <JsonLd data={restaurantJsonLd()} />
         <a
           href="#main"

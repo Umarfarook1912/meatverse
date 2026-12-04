@@ -4,13 +4,11 @@ import { CONTACT, SITE } from '@/constants/site';
 import type { PageMetadataInput } from '@/types/seo';
 
 const DEFAULT_SITE_URL = 'https://meatverse.in';
-const DEFAULT_GTM_ID = 'GTM-KGSMPJZ9';
-
 /** Canonical origin without a trailing slash. Override with NEXT_PUBLIC_SITE_URL at build time. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
 
-/** Google Tag Manager container ID. This is public by design, so it is safe to ship. Override with NEXT_PUBLIC_GTM_ID. */
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || DEFAULT_GTM_ID;
+/** Google Analytics 4 measurement ID, loaded directly with gtag.js. Override with NEXT_PUBLIC_GA_ID. */
+export const GA4_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-MHY0DNCDL6';
 
 export const SEO_LOCALE = 'en_IN';
 export const SEO_LANGUAGE = 'en-IN';
