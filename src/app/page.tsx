@@ -5,9 +5,10 @@ import { Hero } from '@/components/home/Hero';
 import { Marquee } from '@/components/home/Marquee';
 import { ShawayaLine } from '@/components/home/ShawayaLine';
 import { VisitUs } from '@/components/home/VisitUs';
+import { PAGE_SEO } from '@/constants/seo';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-export const metadata = pageMetadata('Home');
+export const metadata = pageMetadata(PAGE_SEO.home);
 
 export default function HomePage() {
   return (

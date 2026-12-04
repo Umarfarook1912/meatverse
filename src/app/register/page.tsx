@@ -4,9 +4,10 @@ import { BackLink } from '@/components/shared/BackLink';
 import { PageWidth } from '@/components/shared/PageWidth';
 import { COPY } from '@/constants/copy';
 import { ROUTES } from '@/constants/routes';
+import { PAGE_SEO } from '@/constants/seo';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-export const metadata = pageMetadata('Register', COPY.registerBody);
+export const metadata = pageMetadata(PAGE_SEO.register);
 
 export default function RegisterPage() {
   return (

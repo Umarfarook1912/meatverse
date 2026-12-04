@@ -7,10 +7,11 @@ import { ASSETS } from '@/constants/assets';
 import { FRANCHISE_WHATSAPP_TEXT } from '@/constants/contact';
 import { COPY } from '@/constants/copy';
 import { ROUTES } from '@/constants/routes';
+import { PAGE_SEO } from '@/constants/seo';
 import { CONTACT } from '@/constants/site';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-export const metadata = pageMetadata('Franchise', COPY.franchiseBody);
+export const metadata = pageMetadata(PAGE_SEO.franchise);
 
 const enquireHref = `${CONTACT.whatsappHref}?text=${encodeURIComponent(FRANCHISE_WHATSAPP_TEXT)}`;
 

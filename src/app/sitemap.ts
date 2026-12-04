@@ -1,0 +1,29 @@
+import type { MetadataRoute } from 'next';
+import { ROUTES, categoryPath } from '@/constants/routes';
+import { SITEMAP_PRIORITY } from '@/constants/seo';
+import { MENU } from '@/data/menu';
+import { absoluteUrl } from '@/lib/seo/url';
+
+export const dynamic = 'force-static';
+
+type Entry = MetadataRoute.Sitemap[number];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+  const page = (path: string, priority: number, changeFrequency: Entry['changeFrequency']): Entry => ({
+    url: absoluteUrl(path),
+    lastModified,
+    changeFrequency,
+    priority,
+  });
+
+  return [
+    page(ROUTES.home, SITEMAP_PRIORITY.home, 'weekly'),
+    page(ROUTES.menu, SITEMAP_PRIORITY.menu, 'weekly'),
+    ...MENU.map((category) => page(categoryPath(category.slug), SITEMAP_PRIORITY.category, 'weekly')),
+    page(ROUTES.combos, SITEMAP_PRIORITY.combos, 'weekly'),
+    page(ROUTES.contact, SITEMAP_PRIORITY.contact, 'monthly'),
+    page(ROUTES.about, SITEMAP_PRIORITY.about, 'monthly'),
+    page(ROUTES.franchise, SITEMAP_PRIORITY.franchise, 'monthly'),
+  ];
+}

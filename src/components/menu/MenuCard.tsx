@@ -6,6 +6,7 @@ import { COPY } from '@/constants/copy';
 import { categoryPath } from '@/constants/routes';
 import { formatPrice } from '@/lib/menu/format-price';
 import { fromPrice } from '@/lib/menu/queries';
+import { categoryAlt } from '@/lib/seo/category-seo';
 import { cn } from '@/lib/utils/cn';
 import type { MenuCardProps } from '@/types/components';
 
@@ -18,7 +19,7 @@ export function MenuCard({ category, compact = false }: MenuCardProps) {
         <div className={cn('relative overflow-hidden', compact ? 'aspect-[4/3] md:aspect-[16/10]' : 'aspect-[16/10]')}>
           <Image
             src={category.photo}
-            alt={`${category.name}, Meatverse`}
+            alt={categoryAlt(category)}
             fill
             sizes="(min-width: 768px) 25vw, 50vw"
             className="object-cover transition duration-700 group-hover:scale-110"

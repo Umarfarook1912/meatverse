@@ -4,10 +4,12 @@ import { MobileHero } from '@/components/home/MobileHero';
 import { HeroStage } from '@/components/home/HeroStage';
 import { PageWidth } from '@/components/shared/PageWidth';
 import { ASSETS } from '@/constants/assets';
+import { HOME_H1 } from '@/constants/seo';
 
 export function Hero() {
   return (
     <>
+      <h1 className="sr-only">{HOME_H1}</h1>
       <MobileHero />
       <section className="relative isolate hidden items-center overflow-hidden py-8 md:flex md:min-h-[calc(100svh-4.5rem)] md:py-6 lg:min-h-[calc(100svh-4.5rem)] lg:py-6">
       <div className="absolute inset-0 -z-10" aria-hidden>

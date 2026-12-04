@@ -7,10 +7,10 @@ import { StoryPanel } from '@/components/about/StoryPanel';
 import { SurfaceCard } from '@/components/shared/SurfaceCard';
 import { ABOUT_STORY } from '@/constants/about';
 import { COPY } from '@/constants/copy';
-import { SITE } from '@/constants/site';
+import { PAGE_SEO } from '@/constants/seo';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-export const metadata = pageMetadata('About', SITE.tagline);
+export const metadata = pageMetadata(PAGE_SEO.about);
 
 const [hungry, smell, landing, bite, joy, beyond] = ABOUT_STORY;
 

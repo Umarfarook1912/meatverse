@@ -5,11 +5,12 @@ import { PageWidth } from '@/components/shared/PageWidth';
 import { SurfaceCard } from '@/components/shared/SurfaceCard';
 import { COPY } from '@/constants/copy';
 import { ROUTES, categoryPath } from '@/constants/routes';
+import { PAGE_SEO } from '@/constants/seo';
 import { COMBOS } from '@/data/combos';
 import { formatPrice } from '@/lib/menu/format-price';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-export const metadata = pageMetadata('Combos', COPY.combosBody);
+export const metadata = pageMetadata(PAGE_SEO.combos);
 
 export default function CombosPage() {
   return (

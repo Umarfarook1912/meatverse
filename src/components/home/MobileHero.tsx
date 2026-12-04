@@ -34,7 +34,7 @@ export function MobileHero() {
       </div>
 
       <div className="relative z-10 shrink-0 px-4 pb-6 pt-1">
-        <h1
+        <p
           className="hero-rise font-display text-[clamp(2.75rem,12.5vw,3.4rem)] font-black uppercase italic leading-none tracking-tight text-foreground"
           style={rise(16, 0.5, 0)}
         >
@@ -42,7 +42,7 @@ export function MobileHero() {
             {SITE.nameUpper}
             <sup className="ml-0.5 text-[0.35em] font-bold not-italic">{'\u2122'}</sup>
           </span>
-        </h1>
+        </p>
         <p
           className="hero-rise mt-2 text-[0.65rem] font-semibold uppercase tracking-eyebrow text-foreground/75"
           style={rise(10, 0.45, 0.08)}

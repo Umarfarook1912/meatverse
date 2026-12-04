@@ -1,16 +1,20 @@
 import { MenuExplorer } from '@/components/menu/MenuExplorer';
 import { DisplayTitle } from '@/components/motion/DisplayTitle';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { BackLink } from '@/components/shared/BackLink';
 import { PageWidth } from '@/components/shared/PageWidth';
 import { COPY } from '@/constants/copy';
 import { ROUTES } from '@/constants/routes';
+import { PAGE_SEO } from '@/constants/seo';
+import { menuJsonLd } from '@/lib/seo/json-ld';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-export const metadata = pageMetadata('Menu', 'Bold crunch. Juicy punch.');
+export const metadata = pageMetadata(PAGE_SEO.menu);
 
 export default function MenuPage() {
   return (
     <PageWidth className="py-12 md:py-16 lg:py-16">
+      <JsonLd data={menuJsonLd()} />
       <BackLink href={ROUTES.home} label={COPY.backHome} />
       <p className="text-xs font-semibold uppercase tracking-eyebrow text-lime">{COPY.menuEyebrow}</p>
       <DisplayTitle as="h1" lines={[{ text: COPY.menuTitle1, accent: false }, { text: COPY.menuTitle2, accent: true }]} />

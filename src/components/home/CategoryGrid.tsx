@@ -9,6 +9,7 @@ import { categoryPath } from '@/constants/routes';
 import { MENU } from '@/data/menu';
 import { formatPrice } from '@/lib/menu/format-price';
 import { fromPrice } from '@/lib/menu/queries';
+import { categoryAlt } from '@/lib/seo/category-seo';
 
 export function CategoryGrid() {
   return (
@@ -30,7 +31,7 @@ export function CategoryGrid() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={category.photo}
-                    alt={`${category.name}, Meatverse`}
+                    alt={categoryAlt(category)}
                     fill
                     sizes="(min-width: 1024px) 30vw, 50vw"
                     className="object-cover transition duration-700 group-hover:scale-110"

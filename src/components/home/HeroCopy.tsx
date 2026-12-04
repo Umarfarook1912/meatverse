@@ -13,7 +13,7 @@ function rise(y: number, duration: number, delay: number): CSSProperties {
 export function HeroCopy() {
   return (
     <div className="relative z-10 min-w-0 max-w-2xl">
-      <h1 className="flex flex-col gap-3 md:gap-4">
+      <p className="flex flex-col gap-3 md:gap-4">
         <span className="inline-flex" aria-hidden />
         <span className="flex flex-wrap items-start pr-3" aria-label={SITE.nameUpper}>
           {letters.map((letter, index) => (
@@ -34,7 +34,7 @@ export function HeroCopy() {
             {'\u2122'}
           </sup>
         </span>
-      </h1>
+      </p>
       <p
         className="hero-rise mt-3 text-sm font-semibold uppercase tracking-eyebrow text-foreground/75 md:mt-4 md:text-base"
         style={rise(12, 0.5, 0.55)}

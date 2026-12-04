@@ -7,9 +7,10 @@ import { PageWidth } from '@/components/shared/PageWidth';
 import { SocialLinks } from '@/components/shared/SocialLinks';
 import { COPY } from '@/constants/copy';
 import { ROUTES } from '@/constants/routes';
+import { PAGE_SEO } from '@/constants/seo';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-export const metadata = pageMetadata('Contact', COPY.contactBody);
+export const metadata = pageMetadata(PAGE_SEO.contact);
 
 export default function ContactPage() {
   return (
