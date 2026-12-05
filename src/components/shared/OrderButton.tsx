@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronRight } from 'lucide-react';
+import posthog from 'posthog-js';
 import { useBulkOrder } from '@/components/order/BulkOrderProvider';
 import { ORDER_LABEL } from '@/constants/nav';
 import { cn } from '@/lib/utils/cn';
@@ -14,6 +15,7 @@ export function OrderButton({ withChevron = false, variant = 'solid', size = 'md
       type="button"
       aria-haspopup="dialog"
       onClick={() => {
+        posthog.capture('bulk_order_opened');
         onBeforeOpen?.();
         open();
       }}

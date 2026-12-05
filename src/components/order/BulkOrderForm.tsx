@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useMemo, useRef, useState, type FormEvent } from 'react';
+import posthog from 'posthog-js';
 import { BulkOrderFields } from '@/components/order/BulkOrderFields';
 import { FieldError, fieldClass } from '@/components/order/FormField';
 import { ItemPicker } from '@/components/order/ItemPicker';
@@ -10,6 +11,7 @@ import { ORDER_LIMITS } from '@/constants/order';
 import { CONTACT } from '@/constants/site';
 import { formatPrice } from '@/lib/menu/format-price';
 import { findOrderableItem, getOrderableGroups } from '@/lib/order/items';
+import { restaurantLog } from '@/lib/posthog-log';
 import { whatsappEnquiryUrl } from '@/lib/order/message';
 import { hasEnquiryErrors, validateEnquiry } from '@/lib/order/validate';
 import { cn } from '@/lib/utils/cn';
@@ -68,6 +70,21 @@ export function BulkOrderForm({ onCancel }: BulkOrderFormProps) {
       });
       return;
     }
+    const totalQuantity = form.items.reduce((total, item) => total + item.qty, 0);
+    posthog.capture('bulk_order_submitted', {
+      event_type: form.eventType,
+      item_count: form.items.length,
+      total_quantity: totalQuantity,
+      estimated_total_inr: estimate,
+    });
+    restaurantLog.info('Bulk order WhatsApp handoff started', {
+      action: 'bulk_order_whatsapp_handoff',
+      event_type: form.eventType,
+      item_count: form.items.length,
+      total_quantity: totalQuantity,
+      estimated_total_inr: estimate,
+    });
+
     const link = document.createElement('a');
     link.href = whatsappEnquiryUrl(form, CONTACT.whatsappHref);
     link.target = '_blank';

@@ -5,11 +5,26 @@ import { PageWidth } from '@/components/shared/PageWidth';
 import { ASSETS } from '@/constants/assets';
 import { COPY } from '@/constants/copy';
 
+/** Pop Blast is the tall lead tile; wings and zinger stack beside it. */
 const tiles = [
-  { clip: ASSETS.clips.popBlast, label: COPY.popLabel, className: 'md:col-span-2 md:row-span-2 lg:col-span-2 lg:row-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
-  { clip: ASSETS.clips.wings, label: COPY.wingsLabel, className: '', sizes: '(min-width: 768px) 25vw, 100vw' },
-  { clip: ASSETS.clips.zinger, label: COPY.zingerLabel, className: '', sizes: '(min-width: 768px) 25vw, 100vw' },
-  { clip: ASSETS.clips.fries, label: COPY.friesLabel, className: 'md:col-span-2 lg:col-span-2', sizes: '(min-width: 768px) 50vw, 100vw' },
+  {
+    clip: ASSETS.clips.popBlast,
+    label: COPY.popLabel,
+    className: 'md:row-span-2',
+    sizes: '(min-width: 768px) 50vw, 100vw',
+  },
+  {
+    clip: ASSETS.clips.wings,
+    label: COPY.wingsLabel,
+    className: '',
+    sizes: '(min-width: 768px) 50vw, 100vw',
+  },
+  {
+    clip: ASSETS.clips.zinger,
+    label: COPY.zingerLabel,
+    className: '',
+    sizes: '(min-width: 768px) 50vw, 100vw',
+  },
 ] as const;
 
 export function CrunchGallery() {
@@ -25,7 +40,7 @@ export function CrunchGallery() {
             <p className="max-w-sm text-sm leading-relaxed text-muted md:text-base lg:text-base">{COPY.crunchBody}</p>
           </RevealItem>
         </RevealGroup>
-        <RevealGroup className="mt-10 grid gap-4 md:grid-cols-4 md:auto-rows-[16rem] lg:grid-cols-4 lg:auto-rows-[16rem]">
+        <RevealGroup className="mt-10 grid gap-4 md:grid-cols-2 md:auto-rows-[16rem] lg:grid-cols-2 lg:auto-rows-[16rem]">
           {tiles.map((tile) => (
             <RevealItem key={tile.label} className={tile.className}>
               <ClipTile

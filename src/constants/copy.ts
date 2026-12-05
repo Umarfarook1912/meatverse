@@ -83,7 +83,6 @@ export const COPY = {
   crunchTitle1: 'Crunch',
   crunchTitle2: 'on camera',
   crunchBody: 'Every order is fried fresh when you ask for it. This is what lands on your tray.',
-  friesLabel: 'Fries',
   wingsLabel: 'Wing Storm',
   zingerLabel: 'Zinger Burger',
   popLabel: 'Pop Blast',
@@ -131,7 +130,7 @@ export const COPY = {
   footerCtaEyebrow: 'Events and bulk orders',
   footerCtaTitle: 'Feeding a crowd?',
   footerCtaBody: 'Birthdays, weddings, office spreads — tell us the date and we will pack the crunch.',
-  copyright: '© 2026 Meatverse. All rights reserved.',
+  copyright: '© 2024 Meatverse. All rights reserved.',
   bulkEyebrow: 'Bulk and event orders',
   bulkTitle: 'Plan the crunch',
   bulkBody:

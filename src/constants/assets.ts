@@ -46,7 +46,6 @@ export const ASSETS = {
     burger: mediaUrl('/generated/hero-burger.webp'),
   },
   clips: {
-    fries: { video: mediaUrl('/generated/clips/fries.mp4'), poster: mediaUrl('/generated/clips/fries.webp') },
     wings: { video: mediaUrl('/generated/clips/wings.mp4'), poster: mediaUrl('/generated/clips/wings.webp') },
     zinger: { video: mediaUrl('/generated/clips/zinger.mp4'), poster: mediaUrl('/generated/clips/zinger.webp') },
     popBlast: { video: mediaUrl('/generated/clips/pop-blast.mp4'), poster: mediaUrl('/generated/clips/pop-blast.webp') },

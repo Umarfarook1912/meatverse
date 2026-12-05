@@ -36,10 +36,16 @@ export const SEO_KEYWORDS = [
   'chicken franchise Tamil Nadu',
   'Meatverse Dindigul',
   'Meatverse franchise Dindigul',
-  'french fries in dindigul'
 ] as const;
 
-export const SERVES_CUISINE = ['Fried Chicken', 'Chicken Wings', 'Burgers', 'Shawaya', 'Fast Food', 'Halal','French Fries'] as const;
+export const SERVES_CUISINE = [
+  'Fried Chicken',
+  'Chicken Wings',
+  'Burgers',
+  'Shawaya',
+  'Fast Food',
+  'Halal',
+] as const;
 
 export const ADDRESS = {
   street: 'Sona Tower, 88, Palani Rd, New Agraharam, Begambur',

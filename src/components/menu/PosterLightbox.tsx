@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
+import posthog from 'posthog-js';
 import { COPY } from '@/constants/copy';
 import type { PosterLightboxProps } from '@/types/components';
 
@@ -13,7 +14,10 @@ export function PosterLightbox({ src, alt, label }: PosterLightboxProps) {
       <button
         type="button"
         className="inline-flex min-h-11 items-center text-sm font-semibold uppercase tracking-button text-lime"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => {
+          posthog.capture('menu_poster_opened');
+          dialogRef.current?.showModal();
+        }}
       >
         {label}
       </button>

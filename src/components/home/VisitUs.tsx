@@ -1,4 +1,7 @@
+'use client';
+
 import { MessageCircle } from 'lucide-react';
+import posthog from 'posthog-js';
 import { ContactList } from '@/components/contact/ContactList';
 import { StoreMap } from '@/components/contact/StoreMap';
 import { RevealGroup, RevealItem } from '@/components/motion/Reveal';
@@ -28,6 +31,7 @@ export function VisitUs() {
               href={CONTACT.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => posthog.capture('whatsapp_order_started')}
               className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-neon/70 px-5 text-sm font-bold uppercase tracking-button transition hover:bg-neon-deep sm:mt-6 sm:w-auto md:mt-8"
             >
               <MessageCircle className="size-4" aria-hidden />

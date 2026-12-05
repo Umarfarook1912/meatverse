@@ -1,15 +1,22 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
+import posthog from 'posthog-js';
 import { ChevronLeft } from 'lucide-react';
 import { COPY } from '@/constants/copy';
 import { ROUTES } from '@/constants/routes';
 
 type ErrorPageProps = {
+  error: Error & { digest?: string };
   reset: () => void;
 };
 
-export default function ErrorPage({ reset }: ErrorPageProps) {
+export default function ErrorPage({ error, reset }: ErrorPageProps) {
+  useEffect(() => {
+    posthog.captureException(error);
+  }, [error]);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-24">
       <Link

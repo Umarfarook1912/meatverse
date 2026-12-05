@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import posthog from 'posthog-js';
 import { MenuCard } from '@/components/menu/MenuCard';
 import { MENU_FILTERS, COPY } from '@/constants/copy';
 import { filterCategories } from '@/lib/menu/queries';
@@ -33,7 +34,12 @@ export function MenuExplorer() {
                 'inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium',
                 selected ? 'border-lime text-lime' : 'border-line text-muted hover:text-foreground',
               )}
-              onClick={() => setFilter(item.id)}
+              onClick={() => {
+                if (item.id !== filter) {
+                  posthog.capture('menu_filter_selected', { menu_filter: item.id });
+                  setFilter(item.id);
+                }
+              }}
             >
               {item.label}
             </button>

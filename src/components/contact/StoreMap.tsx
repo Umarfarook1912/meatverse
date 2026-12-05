@@ -1,4 +1,7 @@
+'use client';
+
 import { Navigation } from 'lucide-react';
+import posthog from 'posthog-js';
 import { LazyMapFrame } from '@/components/contact/LazyMapFrame';
 import { COPY } from '@/constants/copy';
 import { CONTACT, MAP_EMBED_SRC } from '@/constants/site';
@@ -29,6 +32,7 @@ export function StoreMap({ className, mapClassName, showDirections = true }: Sto
           href={CONTACT.addressHref}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => posthog.capture('directions_requested')}
           className="absolute bottom-4 right-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-neon/70 bg-background/85 px-4 text-xs font-bold uppercase tracking-button backdrop-blur-sm transition hover:bg-neon-deep"
         >
           <Navigation className="size-4" aria-hidden />

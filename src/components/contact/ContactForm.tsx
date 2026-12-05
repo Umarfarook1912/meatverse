@@ -1,12 +1,14 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
+import posthog from 'posthog-js';
 import { useBulkOrder } from '@/components/order/BulkOrderProvider';
 import { CONTACT_ENQUIRY_TYPES, type ContactEnquiryTypeId } from '@/constants/contact';
 import { COPY } from '@/constants/copy';
 import { CONTACT } from '@/constants/site';
 import { contactWhatsAppUrl } from '@/lib/contact/message';
 import { validateContactEnquiry } from '@/lib/contact/validate';
+import { restaurantLog } from '@/lib/posthog-log';
 import { cn } from '@/lib/utils/cn';
 import type { ContactEnquiryErrors, ContactEnquiryInput } from '@/types/contact';
 
@@ -52,6 +54,15 @@ export function ContactForm() {
       });
       return;
     }
+    const enquiryType = form.enquiryType || 'unspecified';
+    posthog.capture('contact_enquiry_submitted', {
+      enquiry_type: enquiryType,
+    });
+    restaurantLog.info('Contact enquiry WhatsApp handoff started', {
+      action: 'contact_enquiry_whatsapp_handoff',
+      enquiry_type: enquiryType,
+    });
+
     const url = contactWhatsAppUrl(form, CONTACT.whatsappHref);
     const link = document.createElement('a');
     link.href = url;
